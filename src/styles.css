@@ -139,7 +139,7 @@ form.v .opts label { background: var(--surface); border: 1px solid var(--rule); 
 .proposed ol { margin: 8px 0 0; padding-left: 1.2em; }
 .empty { color: var(--muted); padding: 12px 0; }
 
-.byline { margin-top: 18px; font-size: 17px; }
+.contact { font-size: 17px; color: var(--ink); margin-bottom: 10px; }
 .method td:first-child { min-width: 150px; }
 th.n, td.n { text-align: right; font-variant-numeric: tabular-nums; }
 .arch { margin: 6px 0 24px; max-width: 720px; display: grid; gap: 6px; }

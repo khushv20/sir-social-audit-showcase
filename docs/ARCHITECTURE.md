@@ -22,4 +22,4 @@ flowchart TD
 
 ## This showcase
 
-Static HTML, CSS and JavaScript. No server code, database, storage, analytics or third-party requests. The Content Security Policy sets `connect-src 'none'` and `form-action 'none'`, so the page cannot send data anywhere. Demo state lives in memory and is lost on reload. The walkthrough remembers only its language choice in the browser.
+Static HTML, CSS and JavaScript. No server code, database, storage, analytics or third-party requests. The Content Security Policy sets `connect-src 'none'` and `form-action 'none'`, so the page cannot send data anywhere. Demo state lives in memory and is lost on reload.

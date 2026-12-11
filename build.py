@@ -3,7 +3,6 @@
 import base64
 import hashlib
 import pathlib
-import re
 
 ROOT = pathlib.Path(__file__).resolve().parent
 SRC, SITE = ROOT / "src", ROOT / "site"
@@ -37,12 +36,7 @@ def main():
         page = page.replace(mark, value)
     (SITE / "index.html").write_text(page, encoding="utf-8")
 
-    walk = read("walkthrough.html")
-    scripts = [sha(s) for s in re.findall(r"<script>(.*?)</script>", walk, re.S)]
-    meta = '<meta http-equiv="Content-Security-Policy" content="%s">' % policy(scripts)
-    assert walk.count('<meta charset="utf-8">') == 1
-    (SITE / "walkthrough.html").write_text(walk.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + meta), encoding="utf-8")
-    scripts += [sha(data), sha(demo), sha(history)]
+    scripts = [sha(data), sha(demo), sha(history)]
     (SITE / "_headers").write_text(
         "/*\n  Content-Security-Policy: %s; frame-ancestors 'none'\n  X-Content-Type-Options: nosniff\n"
         "  Referrer-Policy: no-referrer\n" % policy(scripts), encoding="utf-8")

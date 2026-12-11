@@ -14,4 +14,4 @@
 ## Difference from the working application
 The demo is a separate reimplementation written for this showcase. It follows the application's screens, status names and questions, but shares no code, database or service with it. The production code depends on Cloudflare services and real registers, so it was not reused. The demo also brings together features that belong to different areas of the application: for example, the second voter ID check exists only in the Uttar Pradesh area, and the full history timeline only in Trilokpuri.
 
-`walkthrough.html` is the project's volunteer training guide, a practice phone with invented voters.
+The project's volunteer training guide, a practice phone with invented voters, is published separately: https://claude.ai/artifact/7PSptJBHuQbasPwYhr9E4h

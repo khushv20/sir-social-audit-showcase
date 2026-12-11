@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SIR Social Audit Training Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: short hero, then the tour — a sticky practice phone beside numbered step cards; on narrow screens the phone moves into the step you open. Colours and type follow the app (civic.css). */
+:root {
+  --page: #eef1f5;
+  --surface: #ffffff;
+  --surface-alt: #eef2f7;
+  --paper: #faf9f7;
+  --ink: #111418;
+  --muted: #55606b;
+  --rule: #d5dbe2;
+  --navy: #1f4e79;
+  --navy-tint: #d9e3ee;
+  --on-navy: #ffffff;
+  --success: #2a9d8f;
+  --success-text: #1e6d63;
+  --success-wash: #e1f2ef;
+  --warning: #e0a526;
+  --warning-text: #8a6310;
+  --warning-wash: #fbf1da;
+  --danger: #c1121f;
+  --danger-text: #8a0c16;
+  --danger-wash: #f9e2e4;
+  --bezel: #1b1f24;
+  --shadow: rgba(16, 32, 56, 0.28);
+  --hl: #e0a526;
+  --font-display: "Raleway", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-body: "Source Sans 3", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-num: "Montserrat", "Source Sans 3", system-ui, sans-serif;
+  --r-chrome: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #0f1318; --surface: #171c22; --surface-alt: #1f262f; --paper: #13181e; --ink: #e8ebef; --muted: #a3adb8; --rule: #2f3843;
+    --navy: #8db4e0; --navy-tint: #1f3346; --on-navy: #0d1620;
+    --success: #3dbba9; --success-text: #7fd6c9; --success-wash: #15302c;
+    --warning: #e5b345; --warning-text: #f0cd7c; --warning-wash: #372d14;
+    --danger: #e5525c; --danger-text: #f3959b; --danger-wash: #3a1a1e;
+    --bezel: #04060a; --shadow: rgba(0, 0, 0, 0.6); --hl: #e5b345;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #0f1318; --surface: #171c22; --surface-alt: #1f262f; --paper: #13181e; --ink: #e8ebef; --muted: #a3adb8; --rule: #2f3843;
+  --navy: #8db4e0; --navy-tint: #1f3346; --on-navy: #0d1620;
+  --success: #3dbba9; --success-text: #7fd6c9; --success-wash: #15302c;
+  --warning: #e5b345; --warning-text: #f0cd7c; --warning-wash: #372d14;
+  --danger: #e5525c; --danger-text: #f3959b; --danger-wash: #3a1a1e;
+  --bezel: #04060a; --shadow: rgba(0, 0, 0, 0.6); --hl: #e5b345;
+  color-scheme: dark;
+}
+html[lang="hi"] { --font-display: "Noto Sans Devanagari", "Raleway", system-ui, sans-serif; --font-body: "Noto Sans Devanagari", "Source Sans 3", system-ui, sans-serif; }
+html[lang="hi"] * { letter-spacing: 0 !important; }
+[hidden] { display: none !important; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.55 var(--font-body); -webkit-text-size-adjust: 100%; }
+html[lang="hi"] body { line-height: 1.7; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 40px; }
+
+/* ---------- top band ---------- */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 16px; border-bottom: 1px solid var(--rule); }
+.brand { display: flex; gap: 12px; align-items: center; min-width: 0; }
+.mark { flex: none; width: 40px; height: 40px; display: grid; place-items: center; background: var(--navy); color: var(--on-navy); font-family: var(--font-display); font-weight: 800; font-size: 13px; letter-spacing: 0.04em; }
+.brand b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 16px; line-height: 1.2; }
+.brand small { display: block; color: var(--muted); font-size: 13px; }
+.lang { display: inline-flex; border: 1px solid var(--navy); border-radius: var(--r-chrome); overflow: hidden; flex: none; }
+.lang button { min-height: 44px; min-width: 54px; border: 0; background: var(--surface); color: var(--navy); font-family: var(--font-display); font-weight: 700; font-size: 15px; padding: 0 12px; }
+.lang button[aria-pressed="true"] { background: var(--navy); color: var(--on-navy); }
+
+/* ---------- hero ---------- */
+.hero { padding-block: 40px 28px; display: grid; gap: 14px; }
+.eyebrow { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(30px, 4.6vw, 48px); line-height: 1.08; text-wrap: balance; max-width: 18ch; }
+html[lang="hi"] h1 { line-height: 1.3; }
+.lede { margin: 0; font-size: 19px; max-width: 62ch; }
+.howto { margin-top: 10px; background: var(--surface); border: 1px solid var(--rule); padding: 18px 20px; }
+.howto h2 { margin: 0 0 12px; font-family: var(--font-display); font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.howto ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 24px; counter-reset: h; }
+.howto li { counter-increment: h; display: flex; gap: 12px; font-size: 15px; min-width: 0; }
+.howto li::before { content: counter(h); flex: none; width: 28px; height: 28px; display: grid; place-items: center; background: var(--navy-tint); color: var(--navy); font-family: var(--font-num); font-weight: 700; font-size: 13px; }
+.howto .meta { margin: 14px 0 0; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ---------- tour ---------- */
+.tour { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 40px; align-items: start; padding-block: 8px 16px; }
+.phone-col { position: sticky; top: 16px; }
+.phone-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.phone { width: 100%; max-width: 380px; height: clamp(560px, calc(100vh - 110px), 780px); background: var(--bezel); border-radius: 42px; padding: 11px; box-shadow: 0 24px 48px -24px var(--shadow); }
+.phone-tools { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.reset { min-height: 44px; padding: 0 18px; border: 1px solid var(--navy); background: var(--surface); color: var(--navy); border-radius: var(--r-chrome); font-family: var(--font-display); font-weight: 700; font-size: 14px; }
+.pnote { font-size: 12.5px; color: var(--muted); text-align: center; }
+
+.steps-col { min-width: 0; }
+.steps { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.part { display: flex; align-items: center; gap: 12px; margin: 22px 0 0; font-family: var(--font-display); font-weight: 700; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy); }
+.part:first-child { margin-top: 0; }
+.part::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+.step { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 16px; background: var(--surface); border: 1px solid var(--rule); padding: 18px 20px; scroll-margin-top: 12px; }
+.step.on { border-color: var(--navy); box-shadow: inset 4px 0 0 var(--navy); }
+.sn { width: 38px; height: 38px; display: grid; place-items: center; font-family: var(--font-num); font-weight: 700; font-size: 16px; background: var(--navy-tint); color: var(--navy); font-variant-numeric: tabular-nums; }
+.step.on .sn { background: var(--navy); color: var(--on-navy); }
+.sb { min-width: 0; }
+.step h3 { margin: 5px 0 6px; font-family: var(--font-display); font-weight: 700; font-size: 19px; line-height: 1.3; text-wrap: balance; }
+.step p { margin: 0 0 10px; max-width: 64ch; }
+.tip { font-size: 14.5px; color: var(--muted); border-left: 3px solid var(--warning); padding-left: 10px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 10px; font-size: 13.5px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.sw { display: inline-block; width: 24px; height: 13px; border-top: 3px solid var(--rule); background: var(--surface-alt); }
+.sw.on { border-top-color: var(--success); }
+.sw.off { background: transparent; border-top-style: dashed; border-top-color: var(--muted); }
+.sw.bad { border-top-color: var(--danger); background: var(--danger-wash); }
+.sw.warn { border-top-color: var(--warning); background: var(--warning-wash); }
+.sa { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.show { min-height: 44px; padding: 0 20px; border: 0; background: var(--navy); color: var(--on-navy); border-radius: var(--r-chrome); font-family: var(--font-display); font-weight: 700; font-size: 14.5px; }
+.next { min-height: 44px; padding: 0 16px; border: 1px solid var(--navy); background: var(--surface); color: var(--navy); border-radius: var(--r-chrome); font-family: var(--font-display); font-weight: 700; font-size: 14.5px; }
+.slot { grid-column: 1 / -1; }
+.slot:empty { display: none; }
+.slot .phone-wrap { margin-top: 16px; }
+
+/* ---------- remember + footer ---------- */
+.remember { margin-top: 36px; background: var(--surface); border: 1px solid var(--rule); padding: 24px; }
+.remember h2 { margin: 0 0 16px; font-family: var(--font-display); font-weight: 800; font-size: 22px; }
+.remember ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px 28px; }
+.remember li { display: flex; gap: 12px; min-width: 0; }
+.remember li::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: 9px; background: var(--navy); }
+.foot { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 13.5px; color: var(--muted); }
+
+/* ============ the practice phone (mirrors the app's screens) ============ */
+.screen { position: relative; height: 100%; border-radius: 32px; overflow: hidden; background: var(--paper); color: var(--ink); font: 13px/1.45 var(--font-body); display: flex; flex-direction: column; }
+.app-hd { flex: none; background: var(--surface); border-bottom: 1px solid var(--rule); padding: 18px 12px 0; }
+.app-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.app-bar b { font-family: var(--font-display); font-weight: 800; font-size: 14.5px; color: var(--navy); }
+.app-lang { display: inline-flex; border: 1px solid var(--navy); border-radius: 8px; overflow: hidden; }
+.app-lang button { border: 0; background: var(--surface); color: var(--navy); font-family: var(--font-display); font-weight: 700; font-size: 11px; min-height: 26px; min-width: 34px; }
+.app-lang button[aria-pressed="true"] { background: var(--navy); color: var(--on-navy); }
+.app-areas { display: flex; gap: 6px; margin-top: 10px; overflow-x: auto; scrollbar-width: none; }
+.area { flex: none; font-family: var(--font-display); font-weight: 700; font-size: 11.5px; padding: 6px 11px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--ink); white-space: nowrap; }
+.area.on { background: var(--navy); color: var(--on-navy); border-color: var(--navy); }
+.app-sub { display: flex; margin-top: 8px; }
+.app-sub button { flex: 1; padding: 9px 4px 7px; border: 0; border-bottom: 3px solid transparent; background: none; font-family: var(--font-display); font-weight: 700; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.app-sub button.on { color: var(--navy); border-bottom-color: var(--navy); }
+.app-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 12px 12px 28px; display: flex; flex-direction: column; gap: 12px; }
+.results { display: flex; flex-direction: column; gap: 12px; }
+
+.b { min-height: 36px; padding: 0 12px; border: 1px solid var(--navy); background: var(--navy); color: var(--on-navy); border-radius: 8px; font-family: var(--font-display); font-weight: 700; font-size: 12px; }
+.b.sec { background: var(--surface); color: var(--navy); }
+.b.small { min-height: 30px; padding: 0 10px; font-size: 11px; }
+.addbar { display: flex; justify-content: flex-end; }
+.srch input, .fl input, .fl textarea, .tph-phone { width: 100%; min-height: 38px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); padding: 7px 9px; font: 13.5px var(--font-body); border-radius: 6px; }
+.srch input { border-color: var(--navy); }
+.fl textarea { min-height: 54px; resize: vertical; }
+.idle { color: var(--muted); }
+.idle p { margin: 0 0 8px; }
+.quick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+.house { background: var(--surface); border: 1px solid var(--rule); }
+.house-hd { padding: 10px 12px; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 8px; }
+.house-no { font-family: var(--font-display); font-size: 13px; }
+.house-no b { font-size: 17px; }
+.house-sub { color: var(--muted); font-size: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip, .badge { font-family: var(--font-display); font-weight: 700; font-size: 9.5px; letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 7px; border: 0; white-space: nowrap; line-height: 1.4; }
+.chip { cursor: pointer; }
+.chip.on { outline: 2px solid var(--navy); outline-offset: 1px; }
+.s-ASDDO { background: var(--danger-wash); color: var(--danger-text); }
+.s-NOTICE { background: var(--warning-wash); color: var(--warning-text); }
+.s-CLEARED { background: var(--success-wash); color: var(--success-text); }
+.fo.ok { background: var(--success-wash); color: var(--success-text); }
+.fo.bad { background: var(--danger-wash); color: var(--danger-text); }
+.only { padding: 8px 12px; background: var(--surface-alt); font-size: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; }
+.voter { padding: 12px; border-top: 1px solid var(--rule); }
+.voters .voter:first-child { border-top: 0; }
+.v-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 6px; }
+.v-name { font-weight: 700; font-size: 14.5px; }
+.badges { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+.v-meta { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.v-epic { font-family: var(--font-num); font-weight: 600; font-size: 11.5px; letter-spacing: 0.04em; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.v-note { font-size: 12px; color: var(--warning-text); margin-top: 6px; }
+.life { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; margin-top: 9px; }
+.app-body { container-type: inline-size; }
+@container (max-width: 320px) { .life { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 4px; } }
+.stg { display: block; padding: 4px; border-top: 3px solid var(--rule); background: var(--surface-alt); font-size: 10px; line-height: 1.25; min-width: 0; overflow-wrap: anywhere; }
+.stg b { display: block; font-family: var(--font-display); font-size: 8.5px; letter-spacing: 0.04em; text-transform: uppercase; }
+.stg i { display: block; font-style: normal; color: var(--muted); font-variant-numeric: tabular-nums; }
+.stg.on { border-top-color: var(--success); }
+.stg.warn { border-top-color: var(--warning); background: var(--warning-wash); }
+.stg.bad { border-top-color: var(--danger); background: var(--danger-wash); }
+.stg.off { background: transparent; border-top-style: dashed; border-top-color: var(--muted); }
+.stg.off b, .stg.off i { color: var(--muted); font-weight: 400; }
+.v-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.tag { font-size: 10.5px; padding: 1px 6px; border: 1px solid var(--rule); color: var(--muted); }
+.vbtn { margin-top: 10px; width: 100%; min-height: 40px; border: 0; border-radius: 8px; background: var(--navy); color: var(--on-navy); font-family: var(--font-display); font-weight: 700; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+
+.vf-form, .addform { display: flex; flex-direction: column; gap: 11px; padding: 11px; background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--navy); }
+.vf-form { margin-top: 10px; }
+.addform h3 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 15px; }
+.vf-status { font-size: 12.5px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 6px; font-weight: 700; font-size: 12.5px; }
+.seg { display: flex; flex-wrap: wrap; gap: 5px; }
+.seg button { flex: 1 1 auto; min-height: 34px; padding: 0 10px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 8px; font-weight: 600; font-size: 12.5px; }
+.seg button[aria-pressed="true"] { background: var(--navy); color: var(--on-navy); border-color: var(--navy); }
+.fl { display: flex; flex-direction: column; gap: 4px; font-weight: 700; font-size: 12.5px; }
+.hint { font-size: 11.5px; color: var(--muted); }
+.note-unable { font-size: 12px; background: var(--warning-wash); color: var(--warning-text); padding: 6px 8px; }
+.err { font-size: 12px; color: var(--danger-text); font-weight: 600; }
+.f-actions { display: flex; gap: 6px; }
+.f-actions .b { flex: 1; min-height: 40px; }
+.radio { display: flex; gap: 8px; align-items: flex-start; padding: 5px 0; font-size: 13px; }
+.radio input { margin-top: 3px; accent-color: var(--navy); }
+.radio small { display: block; color: var(--muted); font-size: 11.5px; }
+.prev { display: flex; flex-direction: column; gap: 8px; padding: 8px; background: var(--surface-alt); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.vsum { margin-top: 10px; padding: 10px; background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--success); font-size: 12.5px; }
+.vsum.no { border-left-color: var(--danger); }
+.vsum.unable { border-left-color: var(--warning); }
+.vsum > b { font-family: var(--font-display); font-size: 13px; }
+.vsum ul { margin: 6px 0; padding-left: 16px; }
+.vsum-by { color: var(--muted); font-size: 11.5px; margin: 4px 0 8px; }
+
+.tph { margin-top: 10px; padding: 10px; background: var(--surface-alt); display: flex; flex-direction: column; gap: 7px; }
+.tph-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.tok { display: inline-flex; align-items: baseline; gap: 6px; padding: 3px 9px; font-family: var(--font-num); font-weight: 700; font-size: 14px; background: var(--navy); color: var(--on-navy); font-variant-numeric: tabular-nums; }
+.tok small { font-family: var(--font-body); font-weight: 600; font-size: 10.5px; }
+.tok.d { background: var(--surface); color: var(--navy); border: 1px solid var(--navy); }
+.tph-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.tph-btns .b { flex: 1 1 120px; }
+.tph-ok { font-size: 12px; font-weight: 600; color: var(--success-text); }
+
+.pg-head { background: var(--surface-alt); border: 1px solid var(--navy); border-top: 4px solid var(--navy); padding: 12px; }
+.big { display: block; font-family: var(--font-num); font-weight: 700; font-size: 36px; line-height: 1.05; color: var(--navy); font-variant-numeric: tabular-nums; }
+.lbl { display: block; margin-top: 5px; font-family: var(--font-display); font-weight: 700; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; }
+.sub { display: block; margin-top: 4px; font-size: 12px; color: var(--muted); }
+.mine { display: inline-block; margin-top: 8px; padding: 2px 8px; background: var(--navy); color: var(--on-navy); font-size: 11.5px; font-weight: 700; }
+.pg-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pg-tile { background: var(--surface); border: 1px solid var(--rule); border-top: 4px solid var(--navy); padding: 10px; min-width: 0; }
+.pg-tile .big { font-size: 26px; }
+.pg-tile.del { border-top-color: var(--danger); }
+.pg-tile.del .big { color: var(--danger-text); }
+.pg-today { display: flex; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--rule); padding: 10px; }
+.pg-today .big { font-size: 24px; color: var(--ink); }
+.pg-today .lbl { margin-top: 0; }
+.vt-wrap { overflow-x: auto; }
+.vt { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+.vt th, .vt td { padding: 6px 4px; border-bottom: 1px solid var(--rule); text-align: right; }
+.vt th { font-family: var(--font-display); font-size: 9.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); vertical-align: bottom; }
+.vt th:first-child, .vt td:first-child { text-align: left; }
+.vt tr.you td { font-weight: 700; background: var(--navy-tint); }
+
+.tph-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tt { background: var(--surface); border: 1px solid var(--rule); border-top: 3px solid var(--navy); padding: 8px 9px; }
+.tt .n { display: block; font-family: var(--font-num); font-weight: 700; font-size: 21px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tt .l { display: block; margin-top: 3px; font-family: var(--font-display); font-weight: 700; font-size: 9.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.tt.wait { border-top-color: var(--warning); }
+.tt.ok { border-top-color: var(--success); }
+.tfil { display: flex; gap: 6px; }
+.tfil button { flex: 1; min-height: 34px; border: 1px solid var(--navy); background: var(--surface); color: var(--navy); border-radius: 8px; font-family: var(--font-display); font-weight: 700; font-size: 11.5px; }
+.tfil button[aria-pressed="true"] { background: var(--navy); color: var(--on-navy); }
+.tc { background: var(--surface); border: 1px solid var(--rule); padding: 10px; display: flex; flex-direction: column; gap: 7px; }
+.tc.is-done { border-left: 3px solid var(--success); }
+.tc-hd { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.tc-hd .nm { font-weight: 700; font-size: 14.5px; }
+.tc-meta { font-size: 11.5px; color: var(--muted); }
+.tc h5 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 9.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.tc ul { margin: 2px 0 0; padding-left: 16px; font-size: 12px; }
+.tc p { margin: 2px 0 0; font-size: 12px; }
+.tc .wrong { color: var(--danger-text); font-weight: 700; }
+.tc .muted { color: var(--muted); }
+.tc-act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 7px; border-top: 1px solid var(--rule); }
+.tc-done { font-size: 12px; font-weight: 600; color: var(--success-text); }
+
+.toast { position: absolute; left: 14px; right: 14px; bottom: 18px; padding: 10px 12px; background: var(--ink); color: var(--paper); border-radius: 8px; font-size: 13px; font-weight: 600; box-shadow: 0 8px 20px -8px var(--shadow); }
+.hl { outline: 3px solid var(--hl); outline-offset: 2px; animation: hlp 1.4s ease-out 1; }
+@keyframes hlp { 0% { outline-color: transparent; outline-offset: 10px; } 45% { outline-color: var(--hl); outline-offset: 2px; } }
+
+/* ---------- narrow screens: one column, the phone opens inside the active step ---------- */
+@media (max-width: 879px) {
+  .tour { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .phone-col { display: none; }
+  .howto ol { grid-template-columns: minmax(0, 1fr); }
+  .step { grid-template-columns: 34px minmax(0, 1fr); gap: 4px 12px; padding: 16px 14px; }
+  .sn { width: 32px; height: 32px; font-size: 14px; }
+  .step h3 { margin-top: 3px; font-size: 18px; }
+  .slot { margin-inline: -9px; }
+  .phone { height: min(660px, 80vh); min-height: 500px; border-radius: 28px; padding: 5px; }
+  .screen { border-radius: 23px; }
+  .app-body { padding-inline: 9px; }
+  .voter { padding-inline: 9px; }
+  .stg { padding-inline: 3px; }
+  .hero { padding-block: 28px 20px; }
+  .lede { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hl { animation: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<p style="margin:0;padding:10px 16px;background:#fbf1da;color:#3d2c00;font:14px/1.5 system-ui,sans-serif"><a href="index.html" style="color:#1f4e79;font-weight:700">← Back to the project showcase</a> · Practice copy. Every name, house and voter ID here is invented and unsuitable for official electoral use.</p>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">SIR</span>
+      <span><b>SIR Social Audit</b><small data-t="gTraining"></small></span>
+    </div>
+    <div class="lang" role="group" aria-label="Language / भाषा">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिं</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow" data-t="gEyebrow"></p>
+    <h1 data-t="gH1"></h1>
+    <p class="lede" data-t="gLede"></p>
+    <div class="howto">
+      <h2 data-t="gHowH"></h2>
+      <ol>
+        <li data-t="gHow1"></li>
+        <li data-t="gHow2"></li>
+        <li data-t="gHow3"></li>
+      </ol>
+      <p class="meta" data-t="gMeta"></p>
+    </div>
+  </section>
+
+  <section class="tour" id="tour">
+    <div class="phone-col" id="phoneHome">
+      <div class="phone-wrap" id="phoneWrap">
+        <div class="phone">
+          <div class="screen" id="scr" role="region" aria-label="Practice phone"></div>
+        </div>
+        <div class="phone-tools">
+          <button type="button" class="reset" id="resetBtn" data-t="gReset"></button>
+          <span class="pnote" data-t="gPhoneNote"></span>
+        </div>
+      </div>
+    </div>
+    <div class="steps-col">
+      <div class="steps" id="steps"></div>
+      <section class="remember">
+        <h2 data-t="gRemH"></h2>
+        <ul>
+          <li data-t="rem1"></li>
+          <li data-t="rem2"></li>
+          <li data-t="rem3"></li>
+          <li data-t="rem4"></li>
+          <li data-t="rem5"></li>
+        </ul>
+      </section>
+      <p class="foot" data-t="gFoot"></p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+
+  /* ---------------- words: guide + the app's own strings ---------------- */
+  var I = {
+    en: {
+      gTraining: "Training guide",
+      gEyebrow: "Training guide · for volunteers and coordinators",
+      gH1: "How to run the SIR Social Audit app",
+      gLede: "Learn the app one screen at a time: find a house, read each voter's trail, record what the family tells you, add people who are missing, and run the public hearing. The phone on this page is a practice copy with made-up names, so try anything.",
+      gHowH: "How to use this guide",
+      gHow1: "Read a step and press Show me. The practice phone opens at that screen.",
+      gHow2: "Tap the phone yourself: fill forms, save, give tokens. Nothing is sent anywhere.",
+      gHow3: "Press Start again under the phone to wipe your practice and begin afresh.",
+      gMeta: "10 steps · about 15 minutes",
+      gShow: "Show me",
+      gNext: "Next step",
+      gReset: "Start again",
+      gPhoneNote: "Practice copy · made-up names · nothing is sent anywhere",
+      partA: "At the door",
+      partB: "The count",
+      partC: "At the public hearing",
+      gRemH: "Five things to remember",
+      rem1: "Save every visit before you leave the door, even when the answer is Unable to verify.",
+      rem2: "Whenever someone was removed, ask for a phone number. It is how they are reached for Form 6 and the hearing.",
+      rem3: "Look at the trail before you knock, so you know what to ask.",
+      rem4: "The real app holds real people's details. Keep screenshots and lists inside the team.",
+      rem5: "Not sure? Ask your coordinator rather than guess.",
+      gFoot: "Every name, house and number on this page is made up for practice.",
+      lgOn: "On this list", lgOff: "Not on it", lgBad: "Removed, with the reason", lgWarn: "Notice issued",
+
+      st1t: "Open the app and pick your area",
+      st1b: "Open the link your coordinator sent you and sign in with the email address they added for you. The first time, the app asks your name, and every visit you save carries it. Then tap your area's tab at the top.",
+      st1x: "You only see the areas your coordinator has opened for you.",
+      st2t: "Find a house",
+      st2b: "On Search, type a house number, a name or a voter ID (EPIC). Each result is one card per house, with every voter registered there.",
+      st2x: "If you have the voter ID, search by it. Names are spelt many ways.",
+      st3t: "Read the house card",
+      st3b: "The top of the card gives the house number, the part and how many voters are registered there. The coloured chips count the voters by what happened to them in the SIR. Tap a chip to see only those voters; Show all brings everyone back.",
+      st4t: "Read a voter card",
+      st4b: "Each voter card gives the name, age, gender, relative and voter ID. The two labels at the top right tell the story in short: what the SIR did to this voter, and whether they made it onto the final roll.",
+      st5t: "Follow the voter's trail",
+      st5b: "The coloured boxes are the voter's path through six lists, oldest first: the 2023 roll, the 2025 roll, the Draft SIR, the ASDDO list, the notice list and the final roll. Each box gives the part and serial number on that list.",
+      st5x: "On the phone, Sunita Verma was on the 2025 roll, was put on the ASDDO list as “shifted”, and is not on the final roll.",
+      st6t: "Verify at the door",
+      st6b: "Meet the family and press Verify on the voter's card. The app shows the final status on record; ask whether it is right. If the answer is No, three short questions and a phone number box open. Then press Save verification.",
+      st6x: "Unable to verify is saved as it is and is never counted as a Yes. Try saving one here, then look at step 8.",
+      st7t: "Add a voter who is missing",
+      st7b: "Some people belong on the roll but are on no list: a first-time voter, someone deleted before the SIR, or someone who moved in from elsewhere. On Search, press Add Voter, fill in what you know, pick the reason and press Save addition.",
+      st8t: "Watch the cases add up",
+      st8b: "Progress shows what the whole team has found. Total cases identified = wrongful deletions (removed voters whose final status was found incorrect) + missing additions. What you saved in steps 6 and 7 is added here straight away.",
+      st8x: "Apart from your own practice saves, every number on this phone is made up.",
+      st9t: "Give tokens at the public hearing",
+      st9b: "On the day of the Jan Sunwai (public hearing), the token desk finds each person on Search and gives a token. A removed voter who comes gets a hearing token: 01, 02, 03. A person who will speak to the panel also gets a testimony token: PH-01, PH-02. Asking again for the same person gives back the same number.",
+      st9x: "Tokens need an internet connection. Only the organisers chosen for it can give testimony tokens.",
+      st10t: "Run the hearing from Testimonies",
+      st10b: "Testimonies has one card per testimony token, in token order, with a short brief: what happened to the vote, what our field team found, and the household. When the person has spoken, press Done: the card moves to Done with the time and your name. Undo puts it back in Waiting.",
+      st10x: "Only the people named for it see the Done button. If you gave a testimony token in step 9, that card is here too.",
+
+      pTitle: "SIR Social Audit", pArea1: "Demo Nagar", pArea2: "Sample Vihar", pOneArea: "This practice copy has one area.",
+      pSearch: "Search", pProgress: "Progress", pTestim: "Testimonies",
+      pPh: "House number, name or EPIC", pIdle: "Type a house number, a name or an EPIC.", pPractice: "Practice houses:",
+      pNone: "No house or voter matches “{q}”.",
+      shHouse: "House", partWord: "Part", fHouse: "House", shMembers: "{n} voters",
+      sAsddo: "On ASDDO list", sNotice: "Notice issued", sCleared: "Cleared (draft, no notice)",
+      fLive: "On final roll", fOut: "Not on final roll",
+      shOnlyTip: "Tap to show only these voters",
+      shOnlyNote: "Showing only {n} of {total} voters in this house: {label}", shOnlyAll: "Show all {total}",
+      gF: "F", gM: "M", relH: "Husband", relF: "Father",
+      st2023: "2023 roll", stBase: "2025 roll", stDraft: "Draft SIR", stAsddo: "ASDDO", stNotice: "Notice", stFinal: "Final roll", shNotOn: "not on it",
+      r_shifted: "Shifted", r_absent: "Absent", r_dead: "Dead",
+      noticeReason: "Notice reason: {r}",
+      shVerifyBtn: "Verify", shVfStatusIs: "Final status on record", shVfQCorrect: "Is the final status correct?",
+      okYes: "Yes", okNo: "No", okUnable: "Unable to verify",
+      shVfUnableNote: "Saved as “unable to verify”. It is never counted as a Yes.",
+      shVfQAware: "Is the voter aware of the deletion?",
+      shVfQForm: "Was the Enumeration Form and/or Form 6 submitted by the voter during the SIR?",
+      shVfQTestify: "Will the person come to testify at a Public Hearing?",
+      shVfUnableAnswer: "Unable to answer", shVfMaybe: "May be",
+      shVfPhone: "Phone number (optional)", okPhoneHint: "10-digit mobile number",
+      shVfPhoneHint: "Add a phone number so the person can be reached for the hearing.",
+      okQRemarks: "Remarks", shVfSave: "Save verification", okCancel: "Cancel",
+      vfErr: "Answer the first question to save.", shVfSaved: "Verification saved",
+      shVfHdYes: "Status confirmed correct", shVfHdNo: "Status found incorrect", shVfHdUnable: "Unable to verify", shVfNotYes: "(not counted as a Yes)",
+      shVfLAware: "Aware of the deletion", shVfLForm: "Enumeration Form / Form 6 submitted", shVfLTestify: "Will testify at the Public Hearing", shVfLPhone: "Phone",
+      shVfEdit: "Edit verification",
+      shAdAddBtn: "Add Voter", shAdNewTitle: "New addition", shAdFullName: "Full name", shAdHouse: "House address", shAdPart: "Part (optional)",
+      shAdReason: "Reason for addition", shAdReasonFirstTime: "First-time voter", shAdReasonDeleted: "Voter deleted before the SIR",
+      shAdReasonDeletedHint: "Applies if the person has a voter ID and their details do not show up on ECINET.",
+      shAdReasonShifted: "Shifted from elsewhere", shAdPrevHd: "Where they lived before. None of these is mandatory.",
+      shAdPrevAc: "Previous Assembly Constituency", shAdPrevPart: "Previous Part No", shAdPrevSerial: "Previous Serial No",
+      shAdSave: "Save addition", shAdSaved: "Addition saved.", adErr: "Add a name and pick a reason.",
+      shPgCases: "Total cases identified", shPgCasesSub: "{w} wrongful deletions + {a} missing additions",
+      shPgWrongful: "Wrongful deletions", shPgWrongfulSub: "deleted voters whose final status was marked incorrect",
+      shPgAdditions: "Missing additions", shPgAdditionsSub: "{f} first-time voters · {d} deleted before the SIR · {s} shifted from elsewhere",
+      shPgToday: "Verified today", shPgTodaySub: "voters verified since midnight",
+      shPgAllVols: "All volunteers", okProgVolunteers: "Volunteers", shPgColVerified: "Voters verified", shPgColCases: "Cases", shPgColAdds: "Additions",
+      pgMine: "{n} of these from you", you: "You",
+      tphIssueD: "Issue hearing token", tphIssuePh: "Issue testimony token", tphPhone: "Phone (optional)",
+      tphHearing: "Hearing token", tphTestimony: "Testimony token", tphGiven: "Token {tok} given",
+      tphTotD: "Hearing tokens", tphTotPh: "Testimony tokens (PH)", tphTotWait: "Testimonies waiting", tphTotDone: "Testimonies done",
+      tphFWait: "Waiting", tphFDone: "Done", tphDone: "Done", tphUndo: "Undo", tphDoneBy: "Done {when} by {who}", tphEmpty: "No tokens here yet.",
+      tphSecHist: "What happened to the vote", tphSecField: "What our field team found", tphSecHouse: "The household",
+      tph2025: "On the January 2025 roll: part {p}, serial {s}.",
+      tphAsdd: "Put on the SIR ASDD list as “{r}” (new part {p}, serial {n}).",
+      tphNoDraft: "Not on the SIR draft roll.",
+      tphNoticeH: "On the SIR draft roll but served a notice: “{r}” (new part {p}, serial {n}).",
+      tphNoticeTok: "Notice",
+      tphVWrong: "Removed WRONGLY", tphVCorrect: "Removal correct", tphVUnable: "Could not verify", tphVNone: "Not visited by the field team",
+      tphVNoticeNo: "Notice NOT received", tphVisitBy: "Visit by {who}, {when}", tphPhoneL: "Phone",
+      tphHouse: "{n} voters registered at this house: {r} removed, {c} cleared, {no} with a notice."
+    },
+    hi: {
+      gTraining: "प्रशिक्षण गाइड",
+      gEyebrow: "प्रशिक्षण गाइड · स्वयंसेवकों और समन्वयकों के लिए",
+      gH1: "SIR सोशल ऑडिट ऐप कैसे चलाएँ",
+      gLede: "ऐप को एक-एक स्क्रीन करके सीखें: मकान खोजें, हर मतदाता का सफ़र देखें, परिवार जो बताए उसे दर्ज करें, छूटे हुए लोगों को जोड़ें, और जन सुनवाई चलाएँ। इस पेज का फ़ोन ऐप की अभ्यास वाली कॉपी है और इसके सारे नाम काल्पनिक हैं, इसलिए बेझिझक कुछ भी आज़माएँ।",
+      gHowH: "यह गाइड कैसे इस्तेमाल करें",
+      gHow1: "एक चरण पढ़ें और “दिखाएँ” दबाएँ। अभ्यास वाला फ़ोन उसी स्क्रीन पर खुल जाएगा।",
+      gHow2: "फ़ोन पर ख़ुद टैप करें: फ़ॉर्म भरें, सहेजें, टोकन दें। कुछ भी कहीं नहीं भेजा जाता।",
+      gHow3: "अपना अभ्यास मिटाकर नए सिरे से शुरू करने के लिए फ़ोन के नीचे “फिर से शुरू करें” दबाएँ।",
+      gMeta: "10 चरण · लगभग 15 मिनट",
+      gShow: "दिखाएँ",
+      gNext: "अगला चरण",
+      gReset: "फिर से शुरू करें",
+      gPhoneNote: "अभ्यास कॉपी · काल्पनिक नाम · कुछ भी कहीं नहीं भेजा जाता",
+      partA: "दरवाज़े पर",
+      partB: "गिनती",
+      partC: "जन सुनवाई में",
+      gRemH: "पाँच बातें याद रखें",
+      rem1: "दरवाज़े से जाने से पहले हर विज़िट सहेजें, चाहे जवाब “सत्यापित नहीं कर सके” ही हो।",
+      rem2: "जिसका भी नाम हटा हो, उसका फ़ोन नंबर ज़रूर लें। इसी से फ़ॉर्म 6 और सुनवाई के लिए उनसे संपर्क होता है।",
+      rem3: "दरवाज़ा खटखटाने से पहले मतदाता का सफ़र देख लें, ताकि पता हो कि क्या पूछना है।",
+      rem4: "असली ऐप में असली लोगों की जानकारी है। स्क्रीनशॉट और सूचियाँ टीम के भीतर ही रखें।",
+      rem5: "पक्का न हो तो अंदाज़ा लगाने की बजाय अपने समन्वयक से पूछें।",
+      gFoot: "इस पेज के सभी नाम, मकान और संख्याएँ अभ्यास के लिए काल्पनिक हैं।",
+      lgOn: "इस सूची में", lgOff: "इसमें नहीं", lgBad: "हटाया गया, कारण के साथ", lgWarn: "नोटिस जारी",
+
+      st1t: "ऐप खोलें और अपना इलाक़ा चुनें",
+      st1b: "समन्वयक का भेजा लिंक खोलें और उसी ईमेल से साइन इन करें जो उन्होंने आपके लिए जोड़ा है। पहली बार ऐप आपका नाम पूछता है, और आपकी हर सहेजी विज़िट पर यही नाम दर्ज होता है। फिर ऊपर अपने इलाक़े का टैब दबाएँ।",
+      st1x: "आपको सिर्फ़ वही इलाक़े दिखते हैं जो समन्वयक ने आपके लिए खोले हैं।",
+      st2t: "मकान खोजें",
+      st2b: "“खोजें” में मकान नंबर, नाम या वोटर आईडी (EPIC) लिखें। नतीजे में हर मकान का एक कार्ड आता है, जिसमें वहाँ दर्ज सभी मतदाता होते हैं।",
+      st2x: "वोटर आईडी हो तो उसी से खोजें। नाम कई तरह से लिखे जाते हैं।",
+      st3t: "मकान का कार्ड पढ़ें",
+      st3b: "कार्ड के ऊपर मकान नंबर, पार्ट और वहाँ दर्ज मतदाताओं की संख्या है। रंगीन चिप बताती हैं कि SIR में कितने मतदाताओं के साथ क्या हुआ। किसी चिप को दबाएँ तो सिर्फ़ वही मतदाता दिखेंगे; “सभी दिखाएँ” से सब वापस आ जाते हैं।",
+      st4t: "मतदाता का कार्ड पढ़ें",
+      st4b: "हर मतदाता के कार्ड पर नाम, उम्र, लिंग, रिश्तेदार और वोटर आईडी है। ऊपर दाईं ओर के दो लेबल पूरी बात छोटे में बताते हैं: SIR में इस मतदाता के साथ क्या हुआ, और क्या नाम अंतिम सूची में आया।",
+      st5t: "मतदाता का सफ़र देखें",
+      st5b: "रंगीन बक्से छह सूचियों से होकर मतदाता का सफ़र हैं, सबसे पुरानी पहले: 2023 सूची, 2025 सूची, ड्राफ़्ट SIR, ASDDO सूची, नोटिस सूची और अंतिम सूची। हर बक्से में उस सूची का पार्ट और क्रमांक लिखा है।",
+      st5x: "फ़ोन पर: सुनीता वर्मा 2025 सूची में थीं, फिर ASDDO सूची में “स्थानांतरित” बताकर डाली गईं, और अंतिम सूची में नहीं हैं।",
+      st6t: "दरवाज़े पर सत्यापन करें",
+      st6b: "परिवार से मिलें और मतदाता के कार्ड पर “सत्यापित करें” दबाएँ। ऐप रिकॉर्ड में दर्ज अंतिम स्थिति दिखाता है; पूछें कि क्या यह सही है। जवाब “नहीं” हो तो तीन छोटे सवाल और फ़ोन नंबर का ख़ाना खुल जाता है। आख़िर में “सत्यापन सहेजें” दबाएँ।",
+      st6x: "“सत्यापित नहीं कर सके” वैसे ही सहेजा जाता है और कभी “हाँ” में नहीं गिना जाता। यहाँ एक सत्यापन सहेजकर देखें, फिर चरण 8 देखें।",
+      st7t: "छूटे हुए मतदाता को जोड़ें",
+      st7b: "कुछ लोगों का नाम सूची में होना चाहिए पर किसी सूची में नहीं है: पहली बार का मतदाता, SIR से पहले हटाया गया व्यक्ति, या कहीं और से आकर बसा व्यक्ति। “खोजें” में “मतदाता जोड़ें” दबाएँ, जितना पता हो भरें, कारण चुनें और “नाम सहेजें” दबाएँ।",
+      st8t: "मामलों की गिनती देखें",
+      st8b: "“प्रगति” में पूरी टीम का काम दिखता है। कुल पहचाने गए मामले = ग़लत विलोपन (हटाए गए वे मतदाता जिनकी अंतिम स्थिति ग़लत पाई गई) + छूटे हुए नाम। चरण 6 और 7 में आपने जो सहेजा, वह यहाँ तुरंत जुड़ जाता है।",
+      st8x: "आपके अपने अभ्यास को छोड़कर, इस फ़ोन की सारी संख्याएँ काल्पनिक हैं।",
+      st9t: "जन सुनवाई में टोकन दें",
+      st9b: "जन सुनवाई के दिन टोकन डेस्क हर व्यक्ति को “खोजें” में ढूँढकर टोकन देती है। आने वाले हटाए गए मतदाता को सुनवाई टोकन मिलता है: 01, 02, 03। जो पैनल के सामने बोलेगा, उसे गवाही टोकन भी मिलता है: PH-01, PH-02। उसी व्यक्ति के लिए दोबारा माँगने पर वही नंबर मिलता है।",
+      st9x: "टोकन के लिए इंटरनेट चाहिए। गवाही टोकन सिर्फ़ इसके लिए चुने गए आयोजक दे सकते हैं।",
+      st10t: "“गवाही” स्क्रीन से सुनवाई चलाएँ",
+      st10b: "“गवाही” में हर गवाही टोकन का एक कार्ड है, टोकन के क्रम में, छोटे ब्योरे के साथ: वोट के साथ क्या हुआ, हमारी फ़ील्ड टीम ने क्या पाया, और परिवार। व्यक्ति के बोल लेने पर “हो गया” दबाएँ: कार्ड समय और आपके नाम के साथ “पूरी” में चला जाता है। “वापस लें” से वह फिर “बाकी” में आ जाता है।",
+      st10x: "“हो गया” बटन सिर्फ़ इसके लिए तय लोगों को दिखता है। चरण 9 में आपने गवाही टोकन दिया हो, तो उसका कार्ड भी यहीं है।",
+
+      pTitle: "SIR Social Audit", pArea1: "डेमो नगर", pArea2: "सैंपल विहार", pOneArea: "इस अभ्यास कॉपी में एक ही इलाक़ा है।",
+      pSearch: "खोजें", pProgress: "प्रगति", pTestim: "गवाही",
+      pPh: "मकान नंबर, नाम या EPIC", pIdle: "मकान नंबर, नाम या EPIC लिखें।", pPractice: "अभ्यास के मकान:",
+      pNone: "“{q}” से कोई मकान या मतदाता नहीं मिला।",
+      shHouse: "मकान", partWord: "पार्ट", fHouse: "मकान", shMembers: "{n} मतदाता",
+      sAsddo: "ASDDO सूची में", sNotice: "नोटिस जारी", sCleared: "मंज़ूर (ड्राफ़्ट में, नोटिस नहीं)",
+      fLive: "अंतिम सूची में", fOut: "अंतिम सूची में नहीं",
+      shOnlyTip: "केवल इन मतदाताओं को दिखाने के लिए दबाएँ",
+      shOnlyNote: "इस मकान के {total} में से केवल {n} मतदाता दिख रहे हैं: {label}", shOnlyAll: "सभी {total} दिखाएँ",
+      gF: "महिला", gM: "पुरुष", relH: "पति", relF: "पिता",
+      st2023: "2023 सूची", stBase: "2025 सूची", stDraft: "ड्राफ़्ट SIR", stAsddo: "ASDDO", stNotice: "नोटिस", stFinal: "अंतिम सूची", shNotOn: "इसमें नहीं",
+      r_shifted: "स्थानांतरित", r_absent: "अनुपस्थित", r_dead: "मृत",
+      noticeReason: "नोटिस का कारण: {r}",
+      shVerifyBtn: "सत्यापित करें", shVfStatusIs: "रिकॉर्ड में अंतिम स्थिति", shVfQCorrect: "क्या अंतिम स्थिति सही है?",
+      okYes: "हाँ", okNo: "नहीं", okUnable: "सत्यापित नहीं कर सके",
+      shVfUnableNote: "“सत्यापित नहीं कर सके” के रूप में सहेजा जाएगा। इसे कभी “हाँ” में नहीं गिना जाएगा।",
+      shVfQAware: "क्या मतदाता को विलोपन की जानकारी है?",
+      shVfQForm: "क्या मतदाता ने SIR के दौरान गणना प्रपत्र और/या फ़ॉर्म 6 जमा किया था?",
+      shVfQTestify: "क्या व्यक्ति सार्वजनिक सुनवाई में गवाही देने आएगा?",
+      shVfUnableAnswer: "उत्तर नहीं दे सके", shVfMaybe: "शायद",
+      shVfPhone: "फ़ोन नंबर (वैकल्पिक)", okPhoneHint: "10 अंकों का मोबाइल नंबर",
+      shVfPhoneHint: "फ़ोन नंबर जोड़ें ताकि सुनवाई के लिए व्यक्ति से संपर्क हो सके।",
+      okQRemarks: "टिप्पणी", shVfSave: "सत्यापन सहेजें", okCancel: "रद्द करें",
+      vfErr: "सहेजने के लिए पहले सवाल का जवाब दें।", shVfSaved: "सत्यापन सहेजा गया",
+      shVfHdYes: "स्थिति सही पाई गई", shVfHdNo: "स्थिति गलत पाई गई", shVfHdUnable: "सत्यापित नहीं कर सके", shVfNotYes: "(“हाँ” में नहीं गिना गया)",
+      shVfLAware: "विलोपन की जानकारी", shVfLForm: "गणना प्रपत्र / फ़ॉर्म 6 जमा", shVfLTestify: "सार्वजनिक सुनवाई में गवाही", shVfLPhone: "फ़ोन",
+      shVfEdit: "सत्यापन बदलें",
+      shAdAddBtn: "मतदाता जोड़ें", shAdNewTitle: "नया नाम जोड़ें", shAdFullName: "पूरा नाम", shAdHouse: "घर का पता", shAdPart: "पार्ट (वैकल्पिक)",
+      shAdReason: "नाम जोड़ने का कारण", shAdReasonFirstTime: "पहली बार का मतदाता", shAdReasonDeleted: "SIR से पहले हटाया गया मतदाता",
+      shAdReasonDeletedHint: "तब लागू जब व्यक्ति के पास वोटर आईडी हो और उसका विवरण ECINET पर न दिखे।",
+      shAdReasonShifted: "कहीं और से आए", shAdPrevHd: "पहले कहाँ रहते थे। इनमें से कुछ भी ज़रूरी नहीं है।",
+      shAdPrevAc: "पिछला विधानसभा क्षेत्र", shAdPrevPart: "पिछला पार्ट नंबर", shAdPrevSerial: "पिछली क्रम संख्या",
+      shAdSave: "नाम सहेजें", shAdSaved: "नाम सहेज लिया गया।", adErr: "नाम लिखें और कारण चुनें।",
+      shPgCases: "कुल पहचाने गए मामले", shPgCasesSub: "{w} ग़लत विलोपन + {a} छूटे हुए नाम",
+      shPgWrongful: "ग़लत विलोपन", shPgWrongfulSub: "विलोपित मतदाता जिनकी अंतिम स्थिति ग़लत बताई गई",
+      shPgAdditions: "छूटे हुए नाम", shPgAdditionsSub: "{f} पहली बार के मतदाता · {d} SIR से पहले हटाए गए · {s} कहीं और से आए",
+      shPgToday: "आज सत्यापित", shPgTodaySub: "आधी रात से अब तक सत्यापित मतदाता",
+      shPgAllVols: "सभी स्वयंसेवक", okProgVolunteers: "स्वयंसेवक", shPgColVerified: "सत्यापित मतदाता", shPgColCases: "मामले", shPgColAdds: "जोड़े गए नाम",
+      pgMine: "इनमें से {n} आपके", you: "आप",
+      tphIssueD: "सुनवाई टोकन दें", tphIssuePh: "गवाही टोकन दें", tphPhone: "फ़ोन (वैकल्पिक)",
+      tphHearing: "सुनवाई टोकन", tphTestimony: "गवाही टोकन", tphGiven: "टोकन {tok} दिया गया",
+      tphTotD: "सुनवाई टोकन", tphTotPh: "गवाही टोकन (PH)", tphTotWait: "बाकी गवाही", tphTotDone: "पूरी गवाही",
+      tphFWait: "बाकी", tphFDone: "पूरी", tphDone: "हो गया", tphUndo: "वापस लें", tphDoneBy: "{when}, {who} ने पूरा किया", tphEmpty: "यहाँ अभी कोई टोकन नहीं।",
+      tphSecHist: "वोट के साथ क्या हुआ", tphSecField: "हमारी फ़ील्ड टीम ने क्या पाया", tphSecHouse: "परिवार",
+      tph2025: "जनवरी 2025 की सूची में: पार्ट {p}, क्रमांक {s}।",
+      tphAsdd: "SIR की ASDD सूची में “{r}” के रूप में डाला गया (नया पार्ट {p}, क्रमांक {n})।",
+      tphNoDraft: "SIR ड्राफ्ट सूची में नहीं।",
+      tphNoticeH: "SIR ड्राफ्ट सूची में, पर नोटिस मिला: “{r}” (नया पार्ट {p}, क्रमांक {n})।",
+      tphNoticeTok: "नोटिस",
+      tphVWrong: "गलत तरीके से हटाया", tphVCorrect: "हटाना सही", tphVUnable: "सत्यापन नहीं हो सका", tphVNone: "फ़ील्ड टीम नहीं पहुँची",
+      tphVNoticeNo: "नोटिस नहीं मिला", tphVisitBy: "{who} की विज़िट, {when}", tphPhoneL: "फ़ोन",
+      tphHouse: "इस मकान पर {n} मतदाता दर्ज: {r} हटाए गए, {c} बचे, {no} को नोटिस।"
+    }
+  };
+
+  var L = "en";
+  try { var saved = localStorage.getItem("sirGuideLang"); if (saved === "en" || saved === "hi") L = saved; } catch (e) {}
+  function t(k, v) {
+    var s = I[L][k] != null ? I[L][k] : I.en[k] != null ? I.en[k] : k;
+    if (v) for (var a in v) s = s.split("{" + a + "}").join(v[a]);
+    return s;
+  }
+  function L2(o) { return o && typeof o === "object" ? (o[L] != null ? o[L] : o.en) : o; }
+
+  /* ---------------- made-up practice data ---------------- */
+  var VOTERS = {
+    sv: { name: { en: "Sunita Verma", hi: "सुनीता वर्मा" }, age: 49, g: "F", rt: "H", rn: { en: "Ramesh Verma", hi: "रमेश वर्मा" }, epic: "SYN0412785", st: "ASDDO", fin: "out", reason: "shifted", house: "B-14", part: 12, trail: { y: "12/98", b: "12/102", d: null, a: "31/118", n: null, f: null } },
+    rv: { name: { en: "Ramesh Verma", hi: "रमेश वर्मा" }, age: 53, g: "M", rt: "F", rn: { en: "Mohan Lal Verma", hi: "मोहन लाल वर्मा" }, epic: "SYN0412777", st: "CLEARED", fin: "in", house: "B-14", part: 12, trail: { y: "12/97", b: "12/101", d: "31/240", a: null, n: null, f: "31/236" } },
+    pv: { name: { en: "Pooja Verma", hi: "पूजा वर्मा" }, age: 24, g: "F", rt: "F", rn: { en: "Ramesh Verma", hi: "रमेश वर्मा" }, epic: "SYN1188420", st: "NOTICE", fin: "in", nr: { en: "name mismatch", hi: "नाम में अंतर" }, house: "B-14", part: 12, trail: { y: null, b: "12/103", d: "31/241", a: null, n: "31/241", f: "31/237" } },
+    mv: { name: { en: "Mohan Lal Verma", hi: "मोहन लाल वर्मा" }, age: 78, g: "M", rt: "F", rn: { en: "Ram Prasad", hi: "राम प्रसाद" }, epic: "SYN0398121", st: "ASDDO", fin: "out", reason: "dead", house: "B-14", part: 12, trail: { y: "12/96", b: "12/100", d: null, a: "31/119", n: null, f: null } },
+    iq: { name: { en: "Imran Qureshi", hi: "इमरान क़ुरैशी" }, age: 34, g: "M", rt: "F", rn: { en: "Yusuf Qureshi", hi: "यूसुफ़ क़ुरैशी" }, epic: "SYN0527310", st: "NOTICE", fin: "in", nr: { en: "photo mismatch", hi: "फ़ोटो में अंतर" }, house: "B-7", part: 12, trail: { y: "12/140", b: "12/146", d: "31/260", a: null, n: "31/260", f: "31/255" } },
+    fq: { name: { en: "Farida Qureshi", hi: "फ़रीदा क़ुरैशी" }, age: 31, g: "F", rt: "H", rn: { en: "Imran Qureshi", hi: "इमरान क़ुरैशी" }, epic: "SYN0527328", st: "CLEARED", fin: "in", house: "B-7", part: 12, trail: { y: "12/141", b: "12/147", d: "31/261", a: null, n: null, f: "31/256" } },
+    yq: { name: { en: "Yusuf Qureshi", hi: "यूसुफ़ क़ुरैशी" }, age: 66, g: "M", rt: "F", rn: { en: "Abdul Qureshi", hi: "अब्दुल क़ुरैशी" }, epic: "SYN0298764", st: "ASDDO", fin: "out", reason: "absent", house: "B-7", part: 12, trail: { y: "12/139", b: "12/145", d: null, a: "31/120", n: null, f: null } },
+    sa: { name: { en: "Shabana Ali", hi: "शबाना अली" }, age: 41, g: "F", rt: "H", rn: { en: "Irfan Ali", hi: "इरफ़ान अली" }, epic: "SYN0611452", st: "ASDDO", fin: "out", reason: "shifted", house: "D-9", part: 12, trail: { y: "12/125", b: "12/131", d: null, a: "32/77", n: null, f: null } },
+    ia: { name: { en: "Irfan Ali", hi: "इरफ़ान अली" }, age: 45, g: "M", rt: "F", rn: { en: "Shaukat Ali", hi: "शौकत अली" }, epic: "SYN0611445", st: "CLEARED", fin: "in", house: "D-9", part: 12, trail: { y: "12/124", b: "12/130", d: "32/80", a: null, n: null, f: "32/74" } }
+  };
+  var HOUSES = [
+    { id: "B-14", part: 12, voters: ["sv", "rv", "pv", "mv"] },
+    { id: "B-7", part: 12, voters: ["iq", "fq", "yq"] },
+    { id: "D-9", part: 12, voters: ["sa", "ia"] }
+  ];
+  var WHO = { meera: { en: "Meera", hi: "मीरा" }, rohan: { en: "Rohan", hi: "रोहन" }, kavita: { en: "Kavita", hi: "कविता" }, you: { en: "You", hi: "आप" } };
+  var VOLS = [{ who: "meera", v: 52, c: 7, a: 3 }, { who: "rohan", v: 41, c: 6, a: 4 }, { who: "kavita", v: 38, c: 5, a: 3 }];
+  var BASE = { w: 18, f: 5, d: 2, s: 3, today: 34 };
+  var FIELD = { sa: { k: "wrong", who: "rohan", when: "9:20 am" }, iq: { k: "noticeNo", who: "meera", when: "11:15 am" } };
+  var ST = { ASDDO: "sAsddo", NOTICE: "sNotice", CLEARED: "sCleared" };
+
+  function fresh() {
+    return {
+      tab: "search", q: "", filter: {}, vf: null, verif: {}, add: null, adds: [],
+      hearing: false, phone: {}, tmsg: {},
+      tokens: { sa: { d: "03", ph: "PH-01" }, iq: { ph: "PH-02" }, yq: { d: "11", ph: "PH-03" } },
+      nextD: 24, nextPh: 4,
+      done: { "PH-01": { when: "3:41 pm", who: "kavita" } },
+      tfilter: "wait", hl: null, toast: ""
+    };
+  }
+  var S = fresh();
+  var now = function () { try { return new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" }); } catch (e) { return ""; } };
+
+  /* ---------------- phone: pieces ---------------- */
+  function meta(v) { return v.age + " · " + t(v.g === "F" ? "gF" : "gM") + " · " + t(v.rt === "H" ? "relH" : "relF") + ": " + L2(v.rn); }
+  function stage(cls, label, sub) { return '<span class="stg ' + cls + '"><b>' + esc(label) + "</b><i>" + esc(sub) + "</i></span>"; }
+  function lifeHtml(v) {
+    var tr = v.trail, off = function (k) { return stage("off", t(k), t("shNotOn")); };
+    return '<div class="life">' + [
+      tr.y ? stage("on", t("st2023"), tr.y) : off("st2023"),
+      tr.b ? stage("on", t("stBase"), tr.b) : off("stBase"),
+      tr.d ? stage("on", t("stDraft"), tr.d) : off("stDraft"),
+      tr.a ? stage("bad", t("stAsddo"), t("r_" + v.reason) + " · " + tr.a) : off("stAsddo"),
+      tr.n ? stage("warn", t("stNotice"), tr.n) : off("stNotice"),
+      tr.f ? stage("on", t("stFinal"), tr.f) : off("stFinal")
+    ].join("") + "</div>";
+  }
+  function badges(v) {
+    return '<span class="badge s-' + v.st + '">' + esc(t(ST[v.st])) + '</span><span class="badge fo ' + (v.fin === "in" ? "ok" : "bad") + '">' + esc(t(v.fin === "in" ? "fLive" : "fOut")) + "</span>";
+  }
+
+  function tokenHtml(id) {
+    var v = VOTERS[id];
+    if (v.st === "CLEARED") return "";
+    var tk = S.tokens[id] || {}, canD = v.st === "ASDDO";
+    var pills = (tk.d ? '<span class="tok d"><small>' + esc(t("tphHearing")) + "</small>" + esc(tk.d) + "</span>" : "") +
+                (tk.ph ? '<span class="tok"><small>' + esc(t("tphTestimony")) + "</small>" + esc(tk.ph) + "</span>" : "");
+    var btns = (canD && !tk.d ? '<button type="button" class="b sec" data-act="tokD" data-id="' + id + '">' + esc(t("tphIssueD")) + "</button>" : "") +
+               (!tk.ph ? '<button type="button" class="b" data-act="tokPh" data-id="' + id + '">' + esc(t("tphIssuePh")) + "</button>" : "");
+    var phone = !tk.d && !tk.ph ? '<input class="tph-phone" data-in="tphone" data-id="' + id + '" inputmode="tel" placeholder="' + esc(t("tphPhone")) + '" aria-label="' + esc(t("tphPhone")) + '" value="' + esc(S.phone[id] || "") + '">' : "";
+    var msg = S.tmsg[id] ? '<div class="tph-ok" role="status">' + esc(t("tphGiven", { tok: S.tmsg[id] })) + "</div>" : "";
+    return '<div class="tph" id="t-' + id + '">' + (pills ? '<div class="tph-row">' + pills + "</div>" : "") + phone + (btns ? '<div class="tph-btns">' + btns + "</div>" : "") + msg + "</div>";
+  }
+
+  function seg(key, opts) {
+    return '<div class="seg" role="group">' + opts.map(function (o) {
+      return '<button type="button" data-act="vset" data-k="' + key + '" data-v="' + o[0] + '" aria-pressed="' + (S.vf[key] === o[0]) + '">' + esc(t(o[1])) + "</button>";
+    }).join("") + "</div>";
+  }
+  function vfFormHtml(id) {
+    var v = VOTERS[id], f = S.vf;
+    var follow = f.correct === "no" ?
+      '<fieldset><legend>' + esc(t("shVfQAware")) + "</legend>" + seg("aware", [["yes", "okYes"], ["no", "okNo"]]) + "</fieldset>" +
+      '<fieldset><legend>' + esc(t("shVfQForm")) + "</legend>" + seg("form", [["yes", "okYes"], ["no", "okNo"], ["unable", "shVfUnableAnswer"]]) + "</fieldset>" +
+      '<fieldset><legend>' + esc(t("shVfQTestify")) + "</legend>" + seg("testify", [["yes", "okYes"], ["no", "okNo"], ["maybe", "shVfMaybe"]]) + "</fieldset>" +
+      '<label class="fl">' + esc(t("shVfPhone")) + '<input data-in="vf" data-k="phone" inputmode="tel" placeholder="' + esc(t("okPhoneHint")) + '" value="' + esc(f.phone) + '"></label>' +
+      '<div class="hint">' + esc(t("shVfPhoneHint")) + "</div>" : "";
+    return '<div class="vf-form" id="vf-' + id + '">' +
+      '<div class="vf-status">' + esc(t("shVfStatusIs")) + ": <b>" + esc(t(v.fin === "in" ? "fLive" : "fOut")) + "</b></div>" +
+      '<fieldset><legend>' + esc(t("shVfQCorrect")) + "</legend>" + seg("correct", [["yes", "okYes"], ["no", "okNo"], ["unable", "okUnable"]]) + "</fieldset>" +
+      (f.correct === "unable" ? '<div class="note-unable">' + esc(t("shVfUnableNote")) + "</div>" : "") +
+      follow +
+      '<label class="fl">' + esc(t("okQRemarks")) + '<textarea data-in="vf" data-k="remarks" rows="2">' + esc(f.remarks) + "</textarea></label>" +
+      (f.err ? '<div class="err" role="alert">' + esc(t("vfErr")) + "</div>" : "") +
+      '<div class="f-actions"><button type="button" class="b" data-act="vsave">' + esc(t("shVfSave")) + '</button><button type="button" class="b sec" data-act="vcancel">' + esc(t("okCancel")) + "</button></div></div>";
+  }
+  function ans(x) { return x === "yes" ? t("okYes") : x === "no" ? t("okNo") : x === "maybe" ? t("shVfMaybe") : x === "unable" ? t("shVfUnableAnswer") : "—"; }
+  function vsumHtml(id, r) {
+    var cls = r.correct === "yes" ? "yes" : r.correct === "no" ? "no" : "unable";
+    var hd = t(cls === "yes" ? "shVfHdYes" : cls === "no" ? "shVfHdNo" : "shVfHdUnable") + (cls === "unable" ? " " + t("shVfNotYes") : "");
+    var lines = [];
+    if (cls === "no") {
+      lines.push([t("shVfLAware"), ans(r.aware)], [t("shVfLForm"), ans(r.form)], [t("shVfLTestify"), ans(r.testify)]);
+      if (r.phone) lines.push([t("shVfLPhone"), r.phone]);
+    }
+    if (r.remarks) lines.push([t("okQRemarks"), r.remarks]);
+    return '<div class="vsum ' + cls + '"><b>' + esc(hd) + "</b>" +
+      (lines.length ? "<ul>" + lines.map(function (l) { return "<li>" + esc(l[0]) + ": " + esc(l[1]) + "</li>"; }).join("") + "</ul>" : "") +
+      '<div class="vsum-by">' + esc(t("tphVisitBy", { who: t("you"), when: r.when })) + "</div>" +
+      '<button type="button" class="b sec small" data-act="vopen" data-id="' + id + '">' + esc(t("shVfEdit")) + "</button></div>";
+  }
+  function verifyHtml(id) {
+    if (S.vf && S.vf.id === id) return vfFormHtml(id);
+    if (S.verif[id]) return vsumHtml(id, S.verif[id]);
+    return '<button type="button" class="vbtn" data-act="vopen" data-id="' + id + '">' + esc(t("shVerifyBtn")) + "</button>";
+  }
+
+  function memberHtml(id) {
+    var v = VOTERS[id];
+    return '<div class="voter" id="v-' + id + '">' +
+      '<div class="v-top"><span class="v-name">' + esc(L2(v.name)) + '</span><span class="badges">' + badges(v) + "</span></div>" +
+      '<div class="v-meta">' + esc(meta(v)) + "</div>" +
+      '<div class="v-epic">' + esc(v.epic) + "</div>" +
+      lifeHtml(v) +
+      (v.st === "NOTICE" ? '<div class="v-note">' + esc(t("noticeReason", { r: L2(v.nr) })) + "</div>" : "") +
+      '<div class="v-tags"><span class="tag">' + esc(t("partWord")) + " " + v.part + '</span><span class="tag">' + esc(t("fHouse")) + ": " + esc(v.house) + "</span></div>" +
+      (S.hearing ? tokenHtml(id) : "") +
+      '<div class="vf">' + verifyHtml(id) + "</div></div>";
+  }
+
+  function houseHtml(h) {
+    var counts = {};
+    h.voters.forEach(function (id) { var s = VOTERS[id].st; counts[s] = (counts[s] || 0) + 1; });
+    var order = ["ASDDO", "NOTICE", "CLEARED"].filter(function (s) { return counts[s]; });
+    var only = S.filter[h.id] || "", total = h.voters.length;
+    var chips = order.map(function (s) {
+      return '<button type="button" class="chip s-' + s + (only === s ? " on" : "") + '" aria-pressed="' + (only === s) + '" title="' + esc(t("shOnlyTip")) + '" data-act="only" data-h="' + h.id + '" data-v="' + s + '">' + counts[s] + " " + esc(t(ST[s])) + "</button>";
+    }).join("");
+    var pool = only ? h.voters.filter(function (id) { return VOTERS[id].st === only || (S.vf && S.vf.id === id); }) : h.voters;
+    return '<div class="house" id="h-' + h.id + '">' +
+      '<div class="house-hd"><div><div class="house-no">' + esc(t("shHouse")) + " <b>" + esc(h.id) + '</b></div><div class="house-sub">' + esc(t("partWord")) + " " + h.part + " · " + esc(t("shMembers", { n: total })) + "</div></div>" +
+      '<div class="chips">' + chips + "</div></div>" +
+      (only ? '<div class="only"><span>' + esc(t("shOnlyNote", { n: counts[only], total: total, label: t(ST[only]) })) + '</span><button type="button" class="b sec small" data-act="only" data-h="' + h.id + '" data-v="">' + esc(t("shOnlyAll", { total: total })) + "</button></div>" : "") +
+      '<div class="voters">' + pool.map(memberHtml).join("") + "</div></div>";
+  }
+
+  var norm = function (s) { return String(s).toLowerCase().replace(/[\s\-\/.]/g, ""); };
+  function resultsHtml() {
+    var q = norm(S.q);
+    if (!q) {
+      return '<div class="idle"><p>' + esc(t("pIdle")) + '</p><div class="quick"><span>' + esc(t("pPractice")) + "</span>" +
+        HOUSES.map(function (h) { return '<button type="button" class="b sec small" data-act="q" data-v="' + h.id + '">' + h.id + "</button>"; }).join("") + "</div></div>";
+    }
+    var m = HOUSES.filter(function (h) {
+      return norm(h.id).indexOf(q) >= 0 || h.voters.some(function (id) {
+        var v = VOTERS[id];
+        return norm(v.name.en).indexOf(q) >= 0 || norm(v.name.hi).indexOf(q) >= 0 || norm(v.epic).indexOf(q) >= 0;
+      });
+    });
+    if (!m.length) return '<div class="idle"><p>' + esc(t("pNone", { q: S.q })) + "</p></div>";
+    return m.map(houseHtml).join("");
+  }
+
+  var REASONS = [["first", "shAdReasonFirstTime"], ["deleted", "shAdReasonDeleted"], ["shifted", "shAdReasonShifted"]];
+  function addFormHtml() {
+    var a = S.add;
+    var inp = function (k, label, numeric) { return '<label class="fl">' + esc(t(label)) + '<input data-in="ad" data-k="' + k + '"' + (numeric ? ' inputmode="numeric"' : "") + ' value="' + esc(a[k]) + '"></label>'; };
+    return '<div class="addform" id="addform"><h3>' + esc(t("shAdNewTitle")) + "</h3>" +
+      inp("name", "shAdFullName") + inp("house", "shAdHouse") + inp("part", "shAdPart", true) +
+      '<fieldset><legend>' + esc(t("shAdReason")) + "</legend>" +
+      REASONS.map(function (r) {
+        return '<label class="radio"><input type="radio" name="ad-reason" data-act="adReason" value="' + r[0] + '"' + (a.reason === r[0] ? " checked" : "") + "><span>" + esc(t(r[1])) +
+          (r[0] === "deleted" ? "<small>" + esc(t("shAdReasonDeletedHint")) + "</small>" : "") + "</span></label>";
+      }).join("") + "</fieldset>" +
+      (a.reason === "shifted" ? '<div class="prev"><div class="hint">' + esc(t("shAdPrevHd")) + "</div>" + inp("pac", "shAdPrevAc") +
+        '<div class="two">' + inp("ppart", "shAdPrevPart", true) + inp("pser", "shAdPrevSerial", true) + "</div></div>" : "") +
+      (a.err ? '<div class="err" role="alert">' + esc(t("adErr")) + "</div>" : "") +
+      '<div class="f-actions"><button type="button" class="b" data-act="adSave">' + esc(t("shAdSave")) + '</button><button type="button" class="b sec" data-act="adCancel">' + esc(t("okCancel")) + "</button></div></div>";
+  }
+
+  function searchBody() {
+    if (S.add) return addFormHtml();
+    return '<div class="addbar"><button type="button" class="b sec" data-act="addOpen">' + esc(t("shAdAddBtn")) + "</button></div>" +
+      '<div class="srch"><input id="q" type="search" data-in="q" autocomplete="off" placeholder="' + esc(t("pPh")) + '" aria-label="' + esc(t("pPh")) + '" value="' + esc(S.q) + '"></div>' +
+      '<div class="results" id="results">' + resultsHtml() + "</div>";
+  }
+
+  function mine() {
+    var w = 0, ad = { first: 0, deleted: 0, shifted: 0 };
+    Object.keys(S.verif).forEach(function (id) { if (S.verif[id].correct === "no" && VOTERS[id].fin === "out") w++; });
+    S.adds.forEach(function (r) { ad[r]++; });
+    return { w: w, ad: ad, a: S.adds.length, v: Object.keys(S.verif).length };
+  }
+  function progressBody() {
+    var m = mine();
+    var w = BASE.w + m.w, f = BASE.f + m.ad.first, d = BASE.d + m.ad.deleted, s = BASE.s + m.ad.shifted, a = f + d + s, you = m.w + m.a;
+    var rows = VOLS.map(function (x) { return [L2(WHO[x.who]), x.v, x.c, x.a, false]; }).concat([[t("you"), m.v, m.w, m.a, true]]);
+    return '<div class="pg-head" id="pg-head"><span class="big">' + (w + a) + '</span><span class="lbl">' + esc(t("shPgCases")) + '</span><span class="sub">' + esc(t("shPgCasesSub", { w: w, a: a })) + "</span>" +
+        (you ? '<span class="mine">' + esc(t("pgMine", { n: you })) + "</span>" : "") + "</div>" +
+      '<div class="pg-two"><div class="pg-tile del"><span class="big">' + w + '</span><span class="lbl">' + esc(t("shPgWrongful")) + '</span><span class="sub">' + esc(t("shPgWrongfulSub")) + "</span></div>" +
+        '<div class="pg-tile"><span class="big">' + a + '</span><span class="lbl">' + esc(t("shPgAdditions")) + '</span><span class="sub">' + esc(t("shPgAdditionsSub", { f: f, d: d, s: s })) + "</span></div></div>" +
+      '<div class="pg-today"><span class="big">' + (BASE.today + m.v) + '</span><span><span class="lbl">' + esc(t("shPgToday")) + '</span><span class="sub">' + esc(t("shPgTodaySub")) + "</span></span></div>" +
+      '<div><span class="lbl">' + esc(t("shPgAllVols")) + '</span><div class="vt-wrap"><table class="vt"><thead><tr><th>' + esc(t("okProgVolunteers")) + "</th><th>" + esc(t("shPgColVerified")) + "</th><th>" + esc(t("shPgColCases")) + "</th><th>" + esc(t("shPgColAdds")) + "</th></tr></thead><tbody>" +
+        rows.map(function (r) { return "<tr" + (r[4] ? ' class="you"' : "") + "><td>" + esc(r[0]) + "</td><td>" + r[1] + "</td><td>" + r[2] + "</td><td>" + r[3] + "</td></tr>"; }).join("") +
+      "</tbody></table></div></div>";
+  }
+
+  var split = function (s) { return String(s).split("/"); };
+  function histLines(v) {
+    var b = split(v.trail.b), out = [t("tph2025", { p: b[0], s: b[1] })];
+    if (v.st === "ASDDO") {
+      var a = split(v.trail.a), r = t("r_" + v.reason);
+      out.push(t("tphAsdd", { r: L === "en" ? r.toLowerCase() : r, p: a[0], n: a[1] }), t("tphNoDraft"));
+    } else if (v.st === "NOTICE") {
+      var n = split(v.trail.n);
+      out.push(t("tphNoticeH", { r: L2(v.nr), p: n[0], n: n[1] }));
+    }
+    return out;
+  }
+  function fieldHtml(id) {
+    var r = S.verif[id], v = VOTERS[id], label, bad = false, by;
+    if (r) {
+      if (r.correct === "no") { label = v.fin === "out" ? t("tphVWrong") : t("shVfHdNo"); bad = true; }
+      else if (r.correct === "yes") label = v.fin === "out" ? t("tphVCorrect") : t("shVfHdYes");
+      else label = t("tphVUnable");
+      by = t("tphVisitBy", { who: t("you"), when: r.when });
+      return "<p>" + '<span class="' + (bad ? "wrong" : "") + '">' + esc(label) + "</span> (" + esc(by) + ")" + (r.phone ? " · " + esc(t("tphPhoneL")) + ": " + esc(r.phone) : "") + "</p>";
+    }
+    var f = FIELD[id];
+    if (!f) return '<p class="muted">' + esc(t("tphVNone")) + "</p>";
+    label = f.k === "wrong" ? t("tphVWrong") : t("tphVNoticeNo");
+    return '<p><span class="wrong">' + esc(label) + "</span> (" + esc(t("tphVisitBy", { who: L2(WHO[f.who]), when: f.when })) + ")</p>";
+  }
+  function houseLine(v) {
+    var h = HOUSES.filter(function (x) { return x.id === v.house; })[0], r = 0, c = 0, no = 0;
+    h.voters.forEach(function (id) { var s = VOTERS[id].st; if (s === "ASDDO") r++; else if (s === "NOTICE") no++; else c++; });
+    return t("tphHouse", { n: h.voters.length, r: r, c: c, no: no });
+  }
+  var phNum = function (s) { return parseInt(String(s).replace(/\D/g, ""), 10); };
+  function tcard(id) {
+    var v = VOTERS[id], tk = S.tokens[id], dn = S.done[tk.ph];
+    var act = dn
+      ? '<span class="tc-done">✓ ' + esc(t("tphDoneBy", { when: dn.when, who: L2(WHO[dn.who]) })) + '</span><button type="button" class="b sec small" data-act="undo" data-tok="' + tk.ph + '">' + esc(t("tphUndo")) + "</button>"
+      : '<button type="button" class="b" data-act="done" data-tok="' + tk.ph + '">' + esc(t("tphDone")) + "</button>";
+    return '<article class="tc' + (dn ? " is-done" : "") + '" id="tc-' + id + '">' +
+      '<div class="tc-hd"><span class="tok">' + esc(tk.ph) + '</span><span class="nm">' + esc(L2(v.name)) + "</span>" + (v.st === "NOTICE" ? '<span class="badge s-NOTICE">' + esc(t("tphNoticeTok")) + "</span>" : "") + "</div>" +
+      '<div class="tc-meta">' + esc(meta(v)) + " · " + esc(t("shHouse")) + " " + esc(v.house) + " · " + esc(t("partWord")) + " " + v.part + (tk.d ? " · " + esc(t("tphHearing")) + " " + esc(tk.d) : "") + "</div>" +
+      '<div><h5>' + esc(t("tphSecHist")) + "</h5><ul>" + histLines(v).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" +
+      '<div><h5>' + esc(t("tphSecField")) + "</h5>" + fieldHtml(id) + "</div>" +
+      '<div><h5>' + esc(t("tphSecHouse")) + "</h5><p>" + esc(houseLine(v)) + "</p></div>" +
+      '<div class="tc-act">' + act + "</div></article>";
+  }
+  function testimBody() {
+    var ids = Object.keys(S.tokens).filter(function (id) { return S.tokens[id].ph; }).sort(function (a, b) { return phNum(S.tokens[a].ph) - phNum(S.tokens[b].ph); });
+    var waiting = ids.filter(function (id) { return !S.done[S.tokens[id].ph]; }), done = ids.filter(function (id) { return S.done[S.tokens[id].ph]; });
+    var list = S.tfilter === "done" ? done : waiting;
+    var tile = function (n, k, c) { return '<div class="tt ' + c + '"><span class="n">' + n + '</span><span class="l">' + esc(t(k)) + "</span></div>"; };
+    return '<div class="tph-tiles">' + tile(S.nextD - 1, "tphTotD", "d") + tile(S.nextPh - 1, "tphTotPh", "ph") + tile(waiting.length, "tphTotWait", "wait") + tile(done.length, "tphTotDone", "ok") + "</div>" +
+      '<div class="tfil" role="group"><button type="button" data-act="tfil" data-v="wait" aria-pressed="' + (S.tfilter === "wait") + '">' + esc(t("tphFWait")) + " (" + waiting.length + ')</button><button type="button" data-act="tfil" data-v="done" aria-pressed="' + (S.tfilter === "done") + '">' + esc(t("tphFDone")) + " (" + done.length + ")</button></div>" +
+      (list.length ? list.map(tcard).join("") : '<p class="idle">' + esc(t("tphEmpty")) + "</p>");
+  }
+
+  /* ---------------- phone: render + events ---------------- */
+  var scr = $("#scr"), lastTab = null, toastTimer = null;
+  function renderPhone() {
+    var old = scr.querySelector(".app-body"), keep = old && lastTab === S.tab ? old.scrollTop : 0;
+    var tabs = [["search", "pSearch"], ["progress", "pProgress"], ["testim", "pTestim"]];
+    var body = S.tab === "progress" ? progressBody() : S.tab === "testim" ? testimBody() : searchBody();
+    scr.innerHTML =
+      '<div class="app-hd"><div class="app-bar"><b>' + esc(t("pTitle")) + '</b><span class="app-lang" role="group" aria-label="Language"><button type="button" data-act="lang" data-v="en" aria-pressed="' + (L === "en") + '">EN</button><button type="button" data-act="lang" data-v="hi" lang="hi" aria-pressed="' + (L === "hi") + '">हिं</button></span></div>' +
+      '<div class="app-areas"><button type="button" class="area on" aria-pressed="true">' + esc(t("pArea1")) + '</button><button type="button" class="area" data-act="otherArea" aria-pressed="false">' + esc(t("pArea2")) + "</button></div>" +
+      '<div class="app-sub" role="tablist">' + tabs.map(function (x) { return '<button type="button" role="tab" aria-selected="' + (S.tab === x[0]) + '" class="' + (S.tab === x[0] ? "on" : "") + '" data-act="tab" data-v="' + x[0] + '">' + esc(t(x[1])) + "</button>"; }).join("") + "</div></div>" +
+      '<div class="app-body">' + body + "</div>" +
+      (S.toast ? '<div class="toast" role="status">' + esc(S.toast) + "</div>" : "");
+    var b = scr.querySelector(".app-body");
+    b.scrollTop = keep;
+    lastTab = S.tab;
+    if (S.hl) {
+      var el = scr.querySelector(S.hl);
+      if (el) {
+        el.classList.add("hl");
+        if (b.contains(el)) { var r = el.getBoundingClientRect(), br = b.getBoundingClientRect(); b.scrollTop = b.scrollTop + (r.top - br.top) - 12; }
+      }
+    }
+  }
+  function toast(msg) {
+    S.toast = msg;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { S.toast = ""; var el = scr.querySelector(".toast"); if (el) el.remove(); }, 2600);
+  }
+  function emptyVf(id) { return { id: id, correct: "", aware: "", form: "", testify: "", phone: "", remarks: "", err: false }; }
+  function emptyAdd() { return { name: "", house: "", part: "", reason: "", pac: "", ppart: "", pser: "", err: false }; }
+
+  scr.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-act]");
+    if (!el || !scr.contains(el)) return;
+    var act = el.getAttribute("data-act"), id = el.getAttribute("data-id"), v = el.getAttribute("data-v");
+    S.hl = null;
+    switch (act) {
+      case "lang": setLang(v); return;
+      case "tab": S.tab = v; S.add = null; if (v === "testim") S.hearing = true; break;
+      case "otherArea": toast(t("pOneArea")); break;
+      case "q": S.q = v; S.filter = {}; break;
+      case "only": S.filter[el.getAttribute("data-h")] = (v && S.filter[el.getAttribute("data-h")] !== v) ? v : ""; break;
+      case "vopen": S.vf = S.verif[id] ? Object.assign({}, S.verif[id], { id: id, err: false }) : emptyVf(id); break;
+      case "vset": S.vf[el.getAttribute("data-k")] = v; S.vf.err = false; break;
+      case "vcancel": S.vf = null; break;
+      case "vsave":
+        if (!S.vf.correct) { S.vf.err = true; break; }
+        var r = Object.assign({}, S.vf, { when: now() });
+        if (r.correct !== "no") { r.aware = r.form = r.testify = r.phone = ""; }
+        delete r.err; delete r.id;
+        S.verif[S.vf.id] = r; S.vf = null; toast(t("shVfSaved"));
+        break;
+      case "addOpen": S.add = emptyAdd(); S.vf = null; break;
+      case "adReason": S.add.reason = el.value; S.add.err = false; break;
+      case "adCancel": S.add = null; break;
+      case "adSave":
+        if (!S.add.name.trim() || !S.add.reason) { S.add.err = true; break; }
+        S.adds.push(S.add.reason); S.add = null; toast(t("shAdSaved"));
+        break;
+      case "tokD":
+        S.tokens[id] = Object.assign({}, S.tokens[id], { d: String(S.nextD++).padStart(2, "0") });
+        S.tmsg[id] = S.tokens[id].d; break;
+      case "tokPh":
+        S.tokens[id] = Object.assign({}, S.tokens[id], { ph: "PH-" + String(S.nextPh++).padStart(2, "0") });
+        S.tmsg[id] = S.tokens[id].ph; break;
+      case "tfil": S.tfilter = v; break;
+      case "done": S.done[el.getAttribute("data-tok")] = { when: now(), who: "you" }; break;
+      case "undo": delete S.done[el.getAttribute("data-tok")]; break;
+    }
+    renderPhone();
+  });
+  scr.addEventListener("input", function (e) {
+    var el = e.target, k = el.getAttribute("data-in");
+    if (!k) return;
+    if (k === "q") { S.q = el.value; S.filter = {}; var res = scr.querySelector("#results"); if (res) res.innerHTML = resultsHtml(); return; }
+    if (k === "vf" && S.vf) S.vf[el.getAttribute("data-k")] = el.value;
+    if (k === "ad" && S.add) S.add[el.getAttribute("data-k")] = el.value;
+    if (k === "tphone") S.phone[el.getAttribute("data-id")] = el.value;
+  });
+
+  /* ---------------- the steps ---------------- */
+  var STEPS = [
+    { part: "A", show: function () { at("search"); S.q = ""; S.hearing = false; return ".app-areas"; } },
+    { part: "A", show: function () { at("search"); S.q = "B-14"; S.hearing = false; return ".srch"; } },
+    { part: "A", show: function () { at("search"); S.q = "B-14"; S.hearing = false; S.filter = { "B-14": "ASDDO" }; return "#h-B-14 .house-hd"; } },
+    { part: "A", show: function () { at("search"); S.q = "B-14"; S.hearing = false; return "#v-sv"; } },
+    { part: "A", legend: true, show: function () { at("search"); S.q = "B-14"; S.hearing = false; return "#v-sv .life"; } },
+    { part: "A", show: function () {
+        at("search"); S.q = "B-14"; S.hearing = false;
+        S.vf = S.verif.sv ? Object.assign({}, S.verif.sv, { id: "sv", err: false }) : Object.assign(emptyVf("sv"), { correct: "no" });
+        return "#vf-sv"; } },
+    { part: "A", show: function () { at("search"); S.hearing = false; S.add = S.add || emptyAdd(); return "#addform"; } },
+    { part: "B", show: function () { at("progress"); return "#pg-head"; } },
+    { part: "C", show: function () { at("search"); S.q = "B-14"; S.hearing = true; return "#t-sv"; } },
+    { part: "C", show: function () { at("testim"); S.hearing = true; S.tfilter = "wait"; return ".tph-tiles"; } }
+  ];
+  function at(tab) { S.tab = tab; S.add = null; S.vf = null; S.filter = {}; }
+
+  var stepsEl = $("#steps"), phoneWrap = $("#phoneWrap"), phoneHome = $("#phoneHome"), active = 0;
+  var mq = window.matchMedia("(max-width: 879px)");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function legendHtml() {
+    return '<div class="legend">' + [["on", "lgOn"], ["off", "lgOff"], ["bad", "lgBad"], ["warn", "lgWarn"]].map(function (x) {
+      return '<span><i class="sw ' + x[0] + '" aria-hidden="true"></i>' + esc(t(x[1])) + "</span>";
+    }).join("") + "</div>";
+  }
+  function renderSteps() {
+    var html = "", part = "";
+    STEPS.forEach(function (s, i) {
+      if (s.part !== part) { part = s.part; html += '<h2 class="part">' + esc(t("part" + part)) + "</h2>"; }
+      var n = i + 1, tip = I[L]["st" + n + "x"];
+      html += '<article class="step' + (i === active ? " on" : "") + '" id="step-' + n + '" aria-labelledby="sh-' + n + '">' +
+        '<div class="sn" aria-hidden="true">' + n + "</div>" +
+        '<div class="sb"><h3 id="sh-' + n + '">' + esc(t("st" + n + "t")) + "</h3><p>" + esc(t("st" + n + "b")) + "</p>" +
+        (s.legend ? legendHtml() : "") + (tip ? '<p class="tip">' + esc(tip) + "</p>" : "") +
+        '<div class="sa"><button type="button" class="show" data-step="' + i + '">' + esc(t("gShow")) + "</button>" +
+        (i === active && i < STEPS.length - 1 ? '<button type="button" class="next" data-step="' + (i + 1) + '" data-next="1">' + esc(t("gNext")) + " →</button>" : "") +
+        "</div></div>" +
+        '<div class="slot" id="slot-' + i + '"></div></article>';
+    });
+    stepsEl.innerHTML = html;
+    placePhone();
+  }
+  function placePhone() {
+    var target = mq.matches ? $("#slot-" + active) : phoneHome;
+    if (target && phoneWrap.parentNode !== target) target.appendChild(phoneWrap);
+  }
+  function activate(i, opts) {
+    opts = opts || {};
+    active = i;
+    S.hl = STEPS[i].show();
+    renderSteps();
+    renderPhone();
+    var card = $("#step-" + (i + 1));
+    var btn = card && card.querySelector(".show");
+    if (btn && opts.focus) btn.focus({ preventScroll: true });
+    if (opts.scroll && card) {
+      var behavior = reduce.matches ? "auto" : "smooth";
+      if (mq.matches) card.scrollIntoView({ behavior: behavior, block: "start" });
+      else if (opts.next) card.scrollIntoView({ behavior: behavior, block: "nearest" });
+    }
+  }
+  stepsEl.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-step]");
+    if (!b) return;
+    activate(+b.getAttribute("data-step"), { scroll: true, focus: true, next: !!b.getAttribute("data-next") });
+  });
+  $("#resetBtn").addEventListener("click", function () {
+    S = fresh(); lastTab = null; clearTimeout(toastTimer);
+    activate(0, { scroll: mq.matches, next: true });
+    S.hl = null; renderPhone();
+  });
+  var onMq = function () { placePhone(); renderPhone(); };
+  if (mq.addEventListener) mq.addEventListener("change", onMq); else if (mq.addListener) mq.addListener(onMq);
+
+  /* ---------------- language ---------------- */
+  function applyStatic() {
+    document.documentElement.lang = L;
+    document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = t(el.getAttribute("data-t")); });
+    document.querySelectorAll(".lang [data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === L)); });
+    scr.setAttribute("aria-label", L === "hi" ? "अभ्यास वाला फ़ोन" : "Practice phone");
+  }
+  function setLang(l) {
+    L = l;
+    try { localStorage.setItem("sirGuideLang", l); } catch (e) {}
+    applyStatic();
+    renderSteps();
+    renderPhone();
+  }
+  document.querySelectorAll(".lang [data-lang]").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
+  });
+
+  applyStatic();
+  STEPS[0].show();
+  S.hl = null;
+  renderSteps();
+  renderPhone();
+})();
+</script>
+
+</body>
+</html>

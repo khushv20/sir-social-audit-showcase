@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--CSP-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voter Roll Audit: Democratic Infrastructure for Electoral Accountability</title>
+<meta name="description" content="Civic infrastructure for collective public scrutiny of electoral rolls: an overview, a working demonstration on synthetic data, and the field method.">
+<link rel="icon" href="data:,">
+<!--CSS-->
+</head>
+<body>
+<a class="skip" href="#demo">Skip to the demonstration</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">Voter Roll Audit</a>
+    <nav aria-label="Sections">
+      <a href="#overview">Overview</a>
+      <a href="#demo">Demo</a>
+      <a href="#audit">Field audit</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#next">What next</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Democratic Infrastructure for Electoral Accountability</h1>
+    <p class="lede">Building people’s digital infrastructure to enable collective public scrutiny of electoral rolls at scale, making electoral information accessible, traceable and independently auditable.</p>
+    <p class="byline"><b>Khush Vachhrajani</b> · <a href="mailto:khushv@pm.me">khushv@pm.me</a></p>
+    <div class="actions">
+      <a class="btn" href="#demo">Try the demonstration</a>
+      <a class="btn alt" href="walkthrough.html">Open the volunteer walkthrough</a>
+    </div>
+    <p class="note">No account needed. The demonstration uses invented people and records only. The working app holds real voter data and is not open to the public.</p>
+  </div>
+</section>
+
+<section id="overview">
+  <div class="wrap">
+    <h2>The problem</h2>
+    <div class="cols">
+      <p>An electoral roll decides who can vote. It is public in principle and hard to examine in practice. When a revision removes or changes a name, the person may not know, and anyone trying to check has to work through long documents one part and serial number at a time.</p>
+      <p>In India, the Special Intensive Revision (SIR) of 2025 and 2026 rebuilt rolls at very large scale. Families, neighbours and civil society groups needed a way to see what had happened to each name, check it at the door, and put what they found in front of others.</p>
+    </div>
+
+    <h2>The institutional context</h2>
+    <p class="wide">Collective scrutiny of rolls is not a new idea. The Election Commission of India has directed that rolls be read out in public, and this project builds on that ground.</p>
+    <ol class="timeline">
+      <li><span class="when">2003</span><div><b>Order No. 23/2003-PLN-II, 6 August 2003.</b> The Commission directed that the entire roll be read out in public at Gram Sabha and Ward Sabha meetings and, in towns, to residents’ welfare associations, slum committees and NGOs. Claims were to be acted on and proceedings minuted. The order covered Madhya Pradesh, Rajasthan, Chhattisgarh and Delhi, with a copy to Mizoram, ahead of that year’s polls.</div></li>
+      <li><span class="when">2023</span><div><b>Manual on Electoral Rolls, March 2023, paragraphs 11.2.4(vi) and 24.1.2.</b> Booth Level Officers are to read out the draft roll in Gram Sabha or Ward Committee meetings.</div></li>
+      <li><span class="when">2026</span><div><b>During SIR.</b> The Chief Electoral Officers of Jharkhand, Karnataka and Telangana issued instructions for such meetings.</div></li>
+    </ol>
+    <p class="wide">A public meeting can only scrutinise what the people in it are able to follow.</p>
+
+    <h2>Why independent scrutiny is difficult</h2>
+    <div class="grid four">
+      <article><h3>Information is fragmented</h3><p>One person’s story is spread over a base roll, monthly change lists, a draft roll, a list of removals, a list of notices and a list of objections.</p></article>
+      <article><h3>Machine readability is uneven</h3><p>Some lists can be copied as text. Others are page images in several scripts and need optical character recognition, which makes mistakes that must be checked.</p></article>
+      <article><h3>Change is hard to trace</h3><p>Each list shows its own moment. Part and serial numbers move between versions. In one Delhi constituency, 279 booths became 345.</p></article>
+      <article><h3>Records and homes do not line up</h3><p>Rolls are sorted by part and serial number. People live in houses. A volunteer cannot knock on “part 12, serial 102”.</p></article>
+    </div>
+
+    <h2>Why public digital infrastructure helps</h2>
+    <p class="wide">With the lists joined and arranged by house, a few volunteers can cover a booth in an orderly way. Each observation is kept with who made it and when, so another person can check it. Civil society groups can then speak to a public hearing, and to officials, with records in hand.</p>
+    <p class="wide">Voter Roll Audit is therefore more than a search box or a data-entry form. It is shared infrastructure that lets many people examine the same records and show their evidence.</p>
+    <ol class="layers">
+      <li><b>Join the records</b> Match each person across roll versions and lists.</li>
+      <li><b>Organise by household</b> Turn serial numbers into doors that can be visited.</li>
+      <li><b>Keep the evidence</b> Save each field observation with who made it and when.</li>
+      <li><b>Scrutinise together</b> Bring a booth’s findings to a public hearing.</li>
+    </ol>
+    <p class="caution">The app does not decide whether a name was lawfully or correctly removed. It shows what the published lists say and what a person observed. Determinations rest with the electoral authorities.</p>
+  </div>
+</section>
+
+<section id="demo" class="demo">
+  <div class="wrap">
+    <h2>Try the audit, step by step</h2>
+    <p class="synthetic" role="note"><b>Synthetic data.</b> Every person, house, voter ID (they start with SYN), part number and list entry below is invented. Unsuitable for any official electoral use. Nothing you type is sent or saved: it is gone when you reload.</p>
+    <nav class="stepper" aria-label="Demonstration steps" id="stepper"></nav>
+    <div class="stephead">
+      <div id="stepIntro"></div>
+      <button type="button" class="btn alt small" id="reset">Reset the demo</button>
+    </div>
+    <div id="stage" aria-live="polite"><p class="caution">The demonstration has not started. It needs JavaScript. If you opened this page as a file preview, open it in a web browser.</p></div>
+    <div class="stepnav"><button type="button" class="btn alt" id="prev">Previous step</button><button type="button" class="btn" id="next-step">Next step</button></div>
+    <p class="small">This demonstration is a separate, simplified copy written for this page. It follows the working app’s screens and rules but shares no code, database or service with it, and it brings together features from different areas of the app.</p>
+  </div>
+</section>
+
+<section id="audit">
+  <div class="wrap">
+    <h2>How the field audit works</h2>
+    <p class="wide">The method comes from the project’s <a href="https://claude.ai/artifact/PgX5L4r1ZJvCdePYXGhH9p" target="_blank" rel="noopener">SIR Social Audit Handbook</a> (a draft for review, in English and Hindi). Software prepares and records. People go to the door, listen and testify.</p>
+    <div class="scroll"><table class="method">
+      <thead><tr><th>Phase</th><th>What people do</th><th>What the app does</th></tr></thead>
+      <tbody>
+        <tr><td><b>1. Prepare</b><div class="meta">Choose booths, collect lists</div></td><td>Take on only the booths the team can finish. Download the base roll, monthly changes, draft roll, removal list, notice list and objection list, and note the date of each.</td><td>Nothing yet. Check row totals before relying on a file.</td></tr>
+        <tr><td><b>2. Build</b><div class="meta">From serial numbers to households</div></td><td>Check a sample of machine-read pages by eye. Train volunteers.</td><td>Scripts read and match the lists. The app shows one card per house with each person’s status.</td></tr>
+        <tr><td><b>3. Visit</b><div class="meta">At the door</div></td><td>Visit every house. Ask permission before writing. Ask about notices and removals, note first-time voters, and return before marking anyone not found.</td><td>Records each answer under the volunteer’s name and date, and adds missing people.</td></tr>
+        <tr><td><b>4. Reconcile and hear</b><div class="meta">Public hearing</div></td><td>Work out the booth’s roll. Affected residents speak to a panel. Volunteers help them file Form 6.</td><td>Counts findings, issues tokens, runs a testimony board and records forms filed. The booth reconciliation is done by hand.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="caution">The application supports this method. It does not replace field verification, public hearings, the participation of affected residents or the statutory electoral process.</p>
+    <h3 class="sub">Care of data in the field</h3>
+    <ul class="plain">
+      <li>Share lists only with volunteers who need them, and never post them online.</li>
+      <li>Ask each person before using their name or story.</li>
+      <li>“Not found” is not the same as “wrongly removed”. Count them separately.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="architecture">
+  <div class="wrap">
+    <h2>Technology and architecture</h2>
+    <p class="wide">The working app is a web app that installs on a phone, running on Cloudflare, with the data prepared beforehand in Python.</p>
+    <figure class="arch" aria-label="Architecture diagram">
+      <div class="node"><b>Published rolls and lists</b><span>PDFs and spreadsheets from election authorities</span></div>
+      <div class="arrow" aria-hidden="true">↓</div>
+      <div class="node"><b>Data preparation, on a computer</b><span>Python: read or OCR, match across versions, group by house, check totals, load</span></div>
+      <div class="arrow" aria-hidden="true">↓</div>
+      <div class="node group"><b>Cloudflare</b>
+        <div class="node gate"><b>Cloudflare Access</b><span>Email one-time code in front of the whole site</span></div>
+        <div class="node"><b>Worker (TypeScript, Hono)</b><span>API and static app; checks which areas an account may see</span></div>
+        <div class="trio">
+          <div class="node"><b>D1</b><span>Records, field entries and their history</span></div>
+          <div class="node"><b>R2</b><span>Photographs</span></div>
+          <div class="node"><b>Durable Object</b><span>Live updates</span></div>
+        </div>
+      </div>
+      <div class="arrow" aria-hidden="true">↕</div>
+      <div class="node"><b>Volunteer’s phone and organiser’s screen</b><span>Installable web app with a service worker; household cards, progress, hearing board</span></div>
+      <figcaption>This showcase is not part of the diagram. It is a static page with no connection to any of these.</figcaption>
+    </figure>
+
+    <div class="grid three">
+      <article><h3>Taking in data</h3><p>Each area has its own register, built from the files published for it. Formats, scripts (including Devanagari and Kannada) and part numbering differ. Verification scripts compare what was loaded with the source files.</p></article>
+      <article><h3>Comparing versions</h3><p>People are matched mainly by voter ID. Where an ID may have changed, name, relative and age suggest a match for a person to confirm. This runs before loading, not inside the app.</p></article>
+      <article><h3>Organising by household</h3><p>House numbers are normalised so that people printed far apart in a roll appear on one card.</p></article>
+      <article><h3>Storing and reading</h3><p>Field entries are kept in D1 with the account and time. Earlier answers are kept in a history table. Volunteers restricted to one area are restricted on the server.</p></article>
+      <article><h3>Working in the field</h3><p>Three Delhi areas keep a copy on the phone and queue saves until a signal returns. Newer areas need a connection.</p></article>
+      <article><h3>Deployment by other groups</h3><p>A separate generic starter app (MIT licence, no voter data, invite-code login) lets a group run its own copy and keep its own data. It is not yet public, and its cloud setup has not been tried on a fresh account.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="evidence">
+  <div class="wrap">
+    <h2>Evidence of implementation</h2>
+    <p class="wide">In field use since August 2026. Counted from the production database on 5 December 2026 unless stated.</p>
+    <dl class="figures">
+      <div><dt>voter records loaded for search. Includes current, deleted and added entries, so it is not a count of electors.</dt><dd>2.14 million</dd></div>
+      <div><dt>saved voter-record field outcomes. Not unique voters, confirmed deletions or official findings.</dt><dd>15,785</dd></div>
+      <div><dt>accounts that recorded at least one field entry. Accounts, not verified individual volunteers.</dt><dd>87</dd></div>
+      <div><dt>household coverage in the Mangolpuri pilot: 1,781 of 1,864, as of 2 November</dt><dd>95.5%</dd></div>
+      <div><dt>voter-record verification in the Mangolpuri pilot: 9,207 of 9,886, as of 2 November</dt><dd>93.1%</dd></div>
+      <div><dt>Assembly constituencies, in part or in full, with area registers in five states</dt><dd>8</dd></div>
+    </dl>
+
+    <h3 class="sub">Where the field outcomes are</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Area (2026)</th><th class="n">Outcomes</th><th class="n">Accounts</th><th>Dates</th></tr></thead>
+      <tbody>
+        <tr><td>Delhi: Mangolpuri, first pass</td><td class="n">9,386</td><td class="n">31</td><td>18 Aug to 8 Sep</td></tr>
+        <tr><td>Delhi: Mangolpuri, re-verification</td><td class="n">1,477</td><td class="n">24</td><td>2 to 15 Sep</td></tr>
+        <tr><td>Delhi: Okhla</td><td class="n">1,600</td><td class="n">14</td><td>9 to 18 Oct</td></tr>
+        <tr><td>Delhi: Trilokpuri</td><td class="n">2,677</td><td class="n">33</td><td>23 to 27 Oct</td></tr>
+        <tr><td>Maharashtra: Pune, constituency 208</td><td class="n">161</td><td class="n">6</td><td>23 Nov to 4 Dec</td></tr>
+        <tr><td>Maharashtra: Pune, constituency 209</td><td class="n">101</td><td class="n">3</td><td>29 Nov to 4 Dec</td></tr>
+        <tr><td>Uttar Pradesh: Allahabad North</td><td class="n">383</td><td class="n">6</td><td>4 to 5 Dec</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">Re-verification returns to records from the first pass, so rows overlap. One account can appear in several rows. The Karnataka (Bengaluru) and Rajasthan (Bhilwara) registers are set up with next to no field results yet. Pune and Uttar Pradesh were still in progress. Public hearings are part of the method; tokens and a testimony board have been used in Delhi.</p>
+
+    <h3 class="sub">What works today, and what is proposed</h3>
+    <div class="scroll"><table class="status">
+      <thead><tr><th>Capability</th><th>State</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>Household search and door-to-door verification</td><td><span class="tag live">Built</span></td><td>Used in several areas. Entries carry the account and time.</td></tr>
+        <tr><td>History of a voter across lists and field visits</td><td><span class="tag live">Built</span></td><td>Full dated timeline in the Trilokpuri area. Other areas show a shorter trail or the latest answer.</td></tr>
+        <tr><td>Adding a voter who is missing</td><td><span class="tag live">Built</span></td><td>In most areas, with a recorded reason.</td></tr>
+        <tr><td>Progress counts that open the records behind them</td><td><span class="tag live">Built</span></td><td></td></tr>
+        <tr><td>Public hearing tokens and testimony board</td><td><span class="tag live">Built</span></td><td>Dates and permitted organisers are still set in code.</td></tr>
+        <tr><td>Comparing roll versions</td><td><span class="tag part">Partly</span></td><td>Done by data scripts before an area is loaded.</td></tr>
+        <tr><td>Finding a removed voter under another voter ID</td><td><span class="tag part">Partly</span></td><td>Uttar Pradesh area. Matches are leads that a person must confirm.</td></tr>
+        <tr><td>Grievance follow-up</td><td><span class="tag part">Partly</span></td><td>Records BLO contact, forms filled or submitted and acknowledgements. No official response or resolution.</td></tr>
+        <tr><td>Working without a signal</td><td><span class="tag part">Partly</span></td><td>Three Delhi areas.</td></tr>
+        <tr><td>Checking objections filed against names (Form 7)</td><td><span class="tag next">Proposed</span></td><td>In the field method; not in the app.</td></tr>
+        <tr><td>Official response, decision and final-roll outcome for each case</td><td><span class="tag next">Proposed</span></td><td></td></tr>
+        <tr><td>Loading and comparing rolls inside the app</td><td><span class="tag next">Proposed</span></td><td></td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="sub">Limits a reviewer should know</h3>
+    <ul class="plain">
+      <li>Field results are volunteer observations, not a random sample or an official finding.</li>
+      <li>No claim is made that any name was restored to a roll.</li>
+      <li>No independent security review or code audit has been carried out.</li>
+      <li>There is no peer-reviewed paper, and the app’s source is private because its working folder and history contain real voter data.</li>
+    </ul>
+
+    <h3 class="sub">Who built it</h3>
+    <p class="wide">Voter Roll Audit has been built with volunteers from the Free and Open Source Software (FOSS) movement. Khush Vachhrajani decides what to build and how it should behave, directs the data loads, approves deployments and manages who can sign in. Much of the code was written with an AI coding assistant, Claude Code. Volunteer teams made the field entries.</p>
+
+    <h3 class="sub">More to open</h3>
+    <ul class="plain">
+      <li><a href="https://github.com/khushv20/sir-social-audit-showcase" target="_blank" rel="noopener">Source code of this showcase</a>: page, demo, synthetic data and documents, under the MIT licence.</li>
+      <li><a href="walkthrough.html">Volunteer walkthrough</a>: a practice phone with made-up voters.</li>
+      <li><a href="https://claude.ai/artifact/PgX5L4r1ZJvCdePYXGhH9p" target="_blank" rel="noopener">SIR Social Audit Handbook</a>: the field method, in English and Hindi.</li>
+      <li><a href="https://claude.ai/artifact/RpGwWrJ3RhBQvKBZoWv1SX" target="_blank" rel="noopener">Uttar Pradesh voter roll dashboard</a>: counts only, for all 403 constituencies, from third-party machine-read copies. Not official figures.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="next">
+  <div class="wrap">
+    <h2>What the Fellowship would help build next</h2>
+    <p class="wide">These are proposed priorities, not existing capabilities.</p>
+    <div class="grid three">
+      <article><h3>An open platform</h3><p>Documented civic technology that others can deploy and maintain without depending on its first builder.</p></article>
+      <article><h3>Stronger ingestion and reconciliation</h3><p>Handle states, formats and successive revisions with fewer hand-built steps, and show the uncertainty in every match.</p></article>
+      <article><h3>A shared methodology</h3><p>Common practice for household verification, evidence and public scrutiny, written with the people who do it.</p></article>
+      <article><h3>Distributed deployment</h3><p>Independent civil society organisations running their own copies, with local control over sensitive data.</p></article>
+      <article><h3>Follow-up with institutions</h3><p>Track each case from submission to official response and resolution, and ask about open cases by date.</p></article>
+      <article><h3>Governance and care</h3><p>Transparent rules, an independent security review, privacy safeguards and a plan for long-term maintenance.</p></article>
+    </div>
+    <h3 class="sub">Independent, and open to institutions</h3>
+    <p class="wide">The aim is civic infrastructure that works without the Election Commission’s participation, because citizens need to be able to check for themselves. It should also be able to work with the Commission: through formats that interoperate, evidence an official can act on and, in time, possible integration. Official electoral determinations remain the responsibility of the competent electoral authorities.</p>
+    <p class="wide">Write to <a href="mailto:khushv@pm.me">khushv@pm.me</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><p>Voter Roll Audit · Khush Vachhrajani. Built with volunteers from the Free and Open Source Software (FOSS) movement. An independent civic project, not affiliated with or endorsed by the Election Commission of India or Mozilla. This showcase is released under the MIT licence.</p></div></footer>
+
+<!--DATA-->
+<!--JS-->
+</body>
+</html>

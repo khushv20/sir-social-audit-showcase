@@ -193,6 +193,10 @@ th.n, td.n { text-align: right; font-variant-numeric: tabular-nums; }
 @media (max-width: 860px) { .needs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .shifts { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { .eras { grid-template-columns: minmax(0, 1fr); } .needs { grid-template-columns: minmax(0, 1fr); } .m summary { grid-template-columns: minmax(0, 1fr); } }
 
+.thanks { padding-block: 28px; font-size: 15px; color: var(--muted); }
+.thanks h2 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; }
+.thanks p { max-width: 82ch; } .thanks p + p { margin-top: 6px; }
+
 footer { padding-block: 28px 40px; font-size: 14.5px; color: var(--muted); }
 
 @media (max-width: 860px) {

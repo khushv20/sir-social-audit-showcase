@@ -38,6 +38,12 @@ python3 -m http.server -d site 8000
 
 [docs/STATUS.md](docs/STATUS.md) separates what the working application does from what is proposed. The demo marks unbuilt features as "Proposed development".
 
+## With gratitude
+
+To the organisations involved in this work: Mazdoor Kisan Shakti Sangathan (MKSS), Jan Sarokar, Voter Adhikar Manch, National Federation of Indian Women (NFIW), Association for Democratic Reforms, New Socialist Alternative (Pune), Eddelu Karnataka and Telangana Voter Rights Forum.
+
+Thanks also to every civil society volunteer who has turned up at a public audit or a camp to check the roll, name by name. This work is theirs.
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).

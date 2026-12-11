@@ -40,7 +40,7 @@ python3 -m http.server -d site 8000
 
 ## With gratitude
 
-To the organisations involved in this work: Mazdoor Kisan Shakti Sangathan (MKSS), Jan Sarokar, Voter Adhikar Manch, National Federation of Indian Women (NFIW), Association for Democratic Reforms, New Socialist Alternative (Pune), Eddelu Karnataka, Telangana Voter Rights Forum and Shehri Garib Sangharsh Morcha (UP).
+To the organisations involved in this work: Mazdoor Kisan Shakti Sangathan (MKSS), Jan Sarokar, Voter Adhikar Manch, National Federation of Indian Women (NFIW), Association for Democratic Reforms, New Socialist Alternative, Eddelu Karnataka, Telangana Voter Rights Forum and Shehri Garib Sangharsh Morcha.
 
 Thanks also to every civil society volunteer who has turned up at a public audit or a camp to check the roll, name by name. This work is theirs.
 

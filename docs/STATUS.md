@@ -4,7 +4,10 @@ State of the working application, from its source code and the builder's records
 
 | Capability | State |
 |---|---|
+| Roll-by-roll trail for each voter | Built: Karnataka, Pune, Uttar Pradesh, GP Thana, Trilokpuri |
+| Flag for a deleted voter back under a new voter ID | Partly: Uttar Pradesh and GP Thana; confirmed by a volunteer in Uttar Pradesh |
 | Household search and door-to-door verification | Built |
+| One household across different parts | Partly: Trilokpuri, and house search in the first Delhi area. Elsewhere a card stops at the part |
 | Adding a missing voter | Built, most areas |
 | Progress counts with the records behind them | Built |
 | Hearing tokens and testimony board | Built; dates and organisers set in code |

@@ -7,8 +7,8 @@
   var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
 
   var STEPS = [
-    { t: "Browse the roll", h: "Browse the roll as it is published", try: "Choose a version and a part. Select a name to see that person’s history.", live: "The published rolls are ordered by part and serial number, as here. In the working app people search by house number, name or voter ID." },
-    { t: "Compare versions", h: "Compare the 2025 roll with the 2026 draft", try: "Select a count to see only those records. A difference is a question to check, not a finding.", live: "The working app’s comparison is prepared by data scripts before an area is loaded. Volunteers see the result on each person’s card." },
+    { t: "Browse the roll", h: "Browse the roll as it is published, then by household", try: "House D-1 is picked out: its members are far apart, and one is in another part. Now switch to “By household”. Select any name to see that person’s history.", live: "The published rolls are ordered by part and serial number. The app groups people by house number. In Trilokpuri, and in house search in the first Delhi area, this reaches across parts. In the other areas a household card still covers one part only." },
+    { t: "Trace each voter", h: "Compare the 2025 roll with the 2026 draft, voter by voter", try: "Each card follows one person roll by roll, not just their latest status. Then select “Back under a new voter ID?”.", live: "A roll-by-roll trail like this is on voters’ cards in Karnataka, Pune, Uttar Pradesh, GP Thana and, behind a button, Trilokpuri; the stages differ by area. A possible new voter ID is flagged in Uttar Pradesh and GP Thana, and the same-person question is in Uttar Pradesh." },
     { t: "Visit households", h: "Verify at the household", try: "Verify Salma Sheikh in house D-2, then add the missing daughter. Change a saved answer and look at the history: both entries stay.", live: "Forms differ by area. The working app also takes an optional phone number, which this demo does not ask for." },
     { t: "Document discrepancies", h: "Classify what was found", try: "Filter by class. For the possible second voter ID, record whether it is the same person.", live: "The second voter ID check exists in the Uttar Pradesh area only. A match is a lead until a person confirms it." },
     { t: "Public hearing", h: "Bring a booth’s findings to a public hearing", try: "Pick a part, issue testimony tokens, then mark a testimony done.", live: "Tokens and a testimony board have been used at hearings. In the working app only named organisers can issue or close some tokens." },
@@ -18,7 +18,7 @@
   var S;
   function fresh() {
     return {
-      step: 0, version: "base", part: "all", q: "", sel: null, cmp: "all", cls: "all", booth: "901", tfil: "wait", open: null, add: null, err: "",
+      step: 0, version: "base", arr: "pub", house: "D-2", part: "all", q: "", sel: "p1", cmp: "gone", cls: "all", booth: "901", tfil: "wait", open: null, add: null, err: "",
       visits: clone(D.visits), follow: clone(D.follow), tokens: clone(D.tokens), additions: [], same: "", saved: ""
     };
   }
@@ -30,6 +30,23 @@
   var latest = function (id) { var v = visitsOf(id); return v[v.length - 1] || null; };
   var today = function () { return new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); };
 
+  /* ---------- one house, many places ---------- */
+  var members = function (h) { return D.people.filter(function (p) { return p.house === h; }); };
+  var houseList = function () { return D.people.map(function (p) { return p.house; }).filter(function (h, i, a) { return a.indexOf(h) === i; }).sort(); };
+  var partsOf = function (ms) { return ms.map(function (p) { return p.part; }).filter(function (x, i, a) { return a.indexOf(x) === i; }).sort(); };
+  var count = function (ms, part) { return ms.filter(function (p) { return p.part === part; }).length; };
+  var mainPart = function (h) { var ms = members(h); return partsOf(ms).sort(function (a, b) { return count(ms, b) - count(ms, a); })[0]; };
+  var joinAnd = function (a) { return a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : String(a[0] || ""); };
+  // "Other part" if listed apart from most of the house; otherwise how far down the same part from the house's first entry
+  function placeTag(p) {
+    var main = mainPart(p.house);
+    if (p.part !== main) return '<span class="tag warn">Other part: ' + p.part + "</span>";
+    var first = members(p.house).filter(function (x) { return x.part === main; }).sort(function (a, b) { return (a.base || a.draft).serial - (b.base || b.draft).serial; })[0];
+    var v = p.base && first.base ? "base" : "draft";
+    if (first === p || !p[v] || !first[v]) return "";
+    var gap = Math.abs(p[v].serial - first[v].serial);
+    return gap > 20 ? '<span class="tag warn">Same part, ' + gap + " serials away</span>" : "";
+  }
   /* ---------- what the lists say ---------- */
   function kind(p) { return p.base && p.draft ? (p.notice ? "notice" : "on") : p.draft ? "new" : "removed"; }
   function listTag(p) {
@@ -114,10 +131,73 @@
     visitsOf(p.id).forEach(function (v) {
       ev.push([v.at, "Field visit saved by " + v.by, answerText(p, v.answers).join(" · ") + (v.remarks ? " · " + v.remarks : ""), "visit"]);
     });
+    ev.push(p.draft ? ["Nov 2026", "Final roll", "Part " + p.part + ", serial " + p.draft.serial, ""] : ["Nov 2026", "Not on the final roll", "", "bad"]);
+    var when = function (e) { return Date.parse(/^\d/.test(e[0]) ? e[0] : "1 " + e[0]) || 0; };
+    ev.sort(function (a, b) { return when(a) - when(b); });
     return '<ol class="history" aria-label="History of ' + esc(nameOf(p)) + '">' + ev.map(function (e) {
       return '<li class="' + e[3] + '"><span class="when">' + esc(e[0]) + "</span><div><b>" + esc(e[1]) + "</b>" + (e[2] ? "<div>" + esc(e[2]) + "</div>" : "") + "</div></li>";
     }).join("") + "</ol>";
   }
+
+  /* ---------- the trail: one box per list, so no earlier status is hidden by a later one ---------- */
+  var preSir = function (p) { return !!p.removal && p.removal.reason === "Deleted before SIR"; };
+  function trail(p) {
+    var at = function (e) { return e ? "Part " + p.part + " · #" + e.serial : ""; };
+    var cells = [
+      ["2025 roll", at(p.base), "on"],
+      ["2025 monthly lists", preSir(p) ? "Deleted" : p.correction ? "Corrected" : "", preSir(p) ? "off" : "on"],
+      ["Draft 2026", at(p.draft), "on"],
+      ["ASDD list", p.removal && !preSir(p) ? p.removal.reason + " · " + at(p.base) : "", "off"],
+      ["Notice", p.notice || "", "flag"],
+      ["Final roll", at(p.draft), "on"]
+    ];
+    return '<ol class="trail" aria-label="Roll by roll: ' + esc(nameOf(p)) + '">' + cells.map(function (c) {
+      return '<li class="' + (c[1] ? c[2] : "none") + '"><b>' + c[0] + "</b>" + esc(c[1] || "not on it") + "</li>";
+    }).join("") + "</ol>";
+  }
+  var finalTag = function (p) { return p.draft ? '<span class="tag ok">On final roll</span>' : '<span class="tag">Not on final roll</span>'; };
+  var badges = function (p) { return '<div class="badges">' + listTag(p) + finalTag(p) + "</div>"; };
+  function whyBox(p) {
+    if (kind(p) === "removed") {
+      var t = preSir(p) ? ["Deleted before SIR", "Removed in the monthly deletion list, March 2025."]
+        : p.removal ? ["On the ASDD list: " + p.removal.reason, "As recorded on the ASDD list, August 2026. A reason on a list is not proof; check it at the door."]
+        : ["Not on the draft, and no list gives a reason", "On the 2025 roll, gone from the 2026 draft."];
+      return '<div class="why bad"><b>' + esc(t[0]) + "</b><div>" + esc(t[1]) + "</div></div>";
+    }
+    var ch = changes(p).map(function (c) { return c[0] + ": " + c[1] + " → " + c[2]; }).join(" · ");
+    if (!ch) return "";
+    return '<div class="why"><b>' + (p.correction ? "Changed, with a correction listed" : "Changed since 2025, with no correction listed") + "</b><div>" + esc(ch) + "</div></div>";
+  }
+
+  /* ---------- a deleted voter who may be back under a new voter ID ---------- */
+  var newEntryFor = function (id) { return D.people.filter(function (x) { return x.maybeSameAs === id; })[0]; };
+  function candidate(x, extra, label) {
+    return '<div class="cand"><div><b class="mono">' + x.epic + "</b> · <b>" + esc(nameOf(x)) + '</b> <span class="tag warn">Likely</span></div><div class="meta">' + (x.draft || x.base).age + " yrs · " + x.sex + " · " + esc(x.rel) + " · Part " + x.part + esc(extra) +
+      '</div><button type="button" class="linkbtn" data-act="jump" data-id="' + x.id + '">' + label + " →</button></div>";
+  }
+  function sameButtons() {
+    var btn = function (v, l) { return '<button type="button" class="btn ' + (S.same === v ? "" : "alt") + '" aria-pressed="' + (S.same === v) + '" data-act="same" data-v="' + v + '">' + l + "</button>"; };
+    return '<div class="answers">' + btn("same", "Yes, same person") + btn("different", "No, a different person") + btn("unsure", "Not sure") + "</div>";
+  }
+  var SAID = {
+    same: "Recorded: the same person. The removal is not counted as wrongful: they are on the roll under the new voter ID.",
+    different: "Recorded: a different person. The removal stays open for follow-up.",
+    unsure: "Recorded: not sure. It stays flagged until someone can confirm."
+  };
+  function epicBox(p) {
+    var nw = newEntryFor(p.id), old = p.maybeSameAs && person(p.maybeSameAs), said = SAID[S.same] ? '<p class="said" role="status">' + SAID[S.same] + "</p>" : "";
+    if (nw) return '<div class="epic"><b>' + (S.same === "same" ? "Back on the roll under a new voter ID" : S.same === "different" ? "Checked: not the same person" : "May be registered under another voter ID") +
+      "</b><div>A similar name, the same relative and the same house are on the draft under a different voter ID. Check with the voter whether this is the same person.</div>" + candidate(nw, "", "Check this voter ID") + "</div>";
+    if (old) return '<div class="epic new"><b>' + (S.same === "same" ? "Confirmed: the same person as a deleted voter" : "May be the same person as a deleted voter") +
+      "</b><div>This entry has a similar name, the same relative and the same house as a deleted voter. Ask the voter, then answer below.</div>" + candidate(old, " · Deleted voter · " + old.removal.reason, "Open the deleted voter") +
+      '<div class="cand"><b>Is this the same person as the deleted voter ' + old.epic + "?</b>" + sameButtons() + "</div>" + said + "</div>";
+    return "";
+  }
+  function visitNote(p) {
+    var v = latest(p.id);
+    return v ? '<div class="latest"><b>' + esc(v.by) + ", " + esc(v.at) + ":</b> " + esc(answerText(p, v.answers)[0]) + (v.remarks ? " · " + esc(v.remarks) : "") + "</div>" : "";
+  }
+  var historyButton = function (p) { var n = visitsOf(p.id).length; return '<button type="button" class="btn alt small" data-act="open" data-v="h:' + p.id + '" aria-expanded="' + (S.open === "h:" + p.id) + '">Full history' + (n ? " (" + n + (n === 1 ? " visit)" : " visits)") : "") + "</button>"; };
 
   /* ---------- 1. browse ---------- */
   function select(key, label, opts) {
@@ -126,53 +206,95 @@
     }).join("") + "</select></label>";
   }
   var PARTS = [["all", "All parts"], ["901", "Part 901"], ["902", "Part 902"]];
-  function browseRows() {
-    var q = S.q.trim().toLowerCase();
-    var rows = D.people.filter(function (p) {
-      return p[S.version] && (S.part === "all" || String(p.part) === S.part) && (!q || (p[S.version].name + " " + p.epic + " " + p.house).toLowerCase().indexOf(q) >= 0);
-    }).sort(function (a, b) { return a.part - b.part || a[S.version].serial - b[S.version].serial; });
-    if (!rows.length) return '<tr><td colspan="7">No record matches.</td></tr>';
+  var matches = function (p) { var q = S.q.trim().toLowerCase(); return !q || (nameOf(p) + " " + p.epic + " " + p.house).toLowerCase().indexOf(q) >= 0; };
+  var inPartFilter = function (p) { return S.part === "all" || String(p.part) === S.part; };
+  // as printed: one part after another, in serial order, with everyone else's entries in between
+  function publishedRows() {
+    var rows = D.people.filter(function (p) { return p[S.version] && inPartFilter(p) && matches(p); })
+      .sort(function (a, b) { return a.part - b.part || a[S.version].serial - b[S.version].serial; });
+    if (!rows.length) return '<tr><td colspan="6">No record matches.</td></tr>';
+    var house = S.sel && person(S.sel).house, prev = null;
+    var line = function (cls, text) { return '<tr class="' + cls + '"><td colspan="6">' + text + "</td></tr>"; };
     return rows.map(function (p) {
-      var e = p[S.version];
-      return '<tr class="' + (S.sel === p.id ? "sel" : "") + '"><td>' + p.part + "</td><td>" + e.serial + '</td><td><button type="button" class="linkbtn" data-act="sel" data-id="' + p.id + '">' + esc(e.name) + "</button></td><td>" + esc(p.rel) + "</td><td>" + e.age + " " + p.sex + "</td><td>" + esc(p.house) + '</td><td class="mono">' + p.epic + "</td></tr>";
+      var e = p[S.version], out = "";
+      if (!prev || prev.part !== p.part) out += line("partrow", "Part " + p.part);
+      else if (!S.q.trim() && e.serial - prev[S.version].serial > 1) out += line("gaprow", "⋮ " + (e.serial - prev[S.version].serial - 1) + " entries from other houses, not shown");
+      prev = p;
+      return out + '<tr class="' + (S.sel === p.id ? "sel" : p.house === house ? "mate" : "") + '"><td>' + e.serial + '</td><td><button type="button" class="linkbtn" data-act="sel" data-id="' + p.id + '">' + esc(e.name) + "</button></td><td>" + esc(p.rel) + "</td><td>" + e.age + " " + p.sex + "</td><td><b>" + esc(p.house) + '</b></td><td class="mono">' + p.epic + "</td></tr>";
     }).join("");
   }
+  function whereBox() {
+    if (!S.sel) return "";
+    var h = person(S.sel).house, ms = members(h).filter(function (p) { return p[S.version]; });
+    var where = partsOf(ms).map(function (part) {
+      return "<li><b>Part " + part + ":</b> " + ms.filter(function (p) { return p.part === part; }).sort(function (a, b) { return a[S.version].serial - b[S.version].serial; })
+        .map(function (p) { return esc(p[S.version].name) + " (serial " + p[S.version].serial + ")"; }).join(", ") + "</li>";
+    }).join("");
+    var hidden = ms.filter(function (p) { return !inPartFilter(p); });
+    return '<div class="where"><p><b>Where house ' + h + " is on this roll</b> (highlighted below)</p><ul>" + where + "</ul>" +
+      (hidden.length ? '<p class="err">You are looking at part ' + S.part + " only. " + esc(joinAnd(hidden.map(function (p) { return p[S.version].name + " (part " + p.part + ")"; }))) + (hidden.length > 1 ? " are" : " is") + " not on this list.</p>" : "") +
+      '<button type="button" class="btn small" data-act="arr" data-v="house">Bring the house together</button></div>';
+  }
+  function householdCards() {
+    var sel = S.sel && person(S.sel).house;
+    var houses = houseList().filter(function (h) { return members(h).some(inPartFilter) && members(h).some(matches); })
+      .sort(function (a, b) { return (b === sel) - (a === sel); });
+    if (!houses.length) return '<p class="empty">No house matches.</p>';
+    return houses.map(function (h) {
+      var ms = members(h);
+      return '<article class="house">' + houseHead(h) +
+        ms.map(function (p) {
+          return '<div class="person' + (S.sel === p.id ? " picked" : "") + '"><div class="top"><div><div class="name"><button type="button" class="linkbtn" data-act="sel" data-id="' + p.id + '">' + esc(nameOf(p)) + '</button></div><div class="meta">' + (p.draft || p.base).age + " " + p.sex + " · " + esc(p.rel) + " · " + p.epic + "</div></div>" + badges(p) + "</div>" +
+            trail(p) + placeTag(p) + "</div>";
+        }).join("") + '<footer><button type="button" class="btn small" data-act="visit" data-v="' + h + '">Verify this household</button></footer></article>';
+    }).join("");
+  }
+  function houseHead(h) {
+    var ms = members(h), gone = ms.filter(function (p) { return !p.draft; }).length;
+    return "<header><h4>House " + h + "</h4><span>" + (partsOf(ms).length > 1 ? "Parts " + joinAnd(partsOf(ms)) : "Part " + ms[0].part) + " · " + ms.length + " records" + (gone ? " · " + gone + " not on the draft" : "") + "</span></header>";
+  }
+  var browseRows = function () { return S.arr === "pub" ? publishedRows() : householdCards(); };
   function viewBrowse() {
-    return '<div class="panel"><div class="controls">' + select("version", "Roll version", [["base", "Base roll, January 2025"], ["draft", "Draft roll, August 2026"]]) + select("part", "Polling part", PARTS) +
-      '<label class="f">Find<input type="search" data-q value="' + esc(S.q) + '" placeholder="Name, voter ID or house"></label></div>' +
-      '<div class="scroll"><table><thead><tr><th>Part</th><th>Serial</th><th>Name</th><th>Relative</th><th>Age, sex</th><th>House</th><th>Voter ID</th></tr></thead><tbody id="rows">' + browseRows() + "</tbody></table></div></div>" +
-      (S.sel ? '<div class="panel" id="detail"><h4>History of ' + esc(nameOf(person(S.sel))) + " " + listTag(person(S.sel)) + "</h4>" + history(person(S.sel)) + "</div>" : "");
+    var arr = function (v, l) { return '<button type="button" data-act="arr" data-v="' + v + '" aria-pressed="' + (S.arr === v) + '">' + l + "</button>"; };
+    var split = houseList().filter(function (h) { return partsOf(members(h)).length > 1; }).length;
+    var head = '<div class="chips" role="group" aria-label="Arrange by">' + arr("pub", "As published: part and serial") + arr("house", "By household") + "</div>" +
+      '<div class="controls">' + (S.arr === "pub" ? select("version", "Roll version", [["base", "Base roll, January 2025"], ["draft", "Draft roll, August 2026"]]) : "") +
+      select("part", S.arr === "pub" ? "Polling part" : "Houses with someone in", PARTS) +
+      '<label class="f">Find<input type="search" data-q value="' + esc(S.q) + '" placeholder="Name, voter ID or house"></label></div>';
+    var body = S.arr === "pub"
+      ? '<div class="panel">' + head + whereBox() + '<div class="scroll"><table class="rolltable"><thead><tr><th>Serial</th><th>Name</th><th>Relative</th><th>Age, sex</th><th>House</th><th>Voter ID</th></tr></thead><tbody id="rows">' + publishedRows() + "</tbody></table></div></div>"
+      : '<div class="panel">' + head + "<p><b>" + split + " of " + houseList().length + " houses here have members listed in two different parts.</b> Everyone in a house is on one card, whatever their part or serial number, including names that are not on the draft." +
+        (S.part !== "all" ? " Members listed outside part " + S.part + " are shown too." : "") + '</p><p class="small">House numbers repeat from one locality to another, so real matching needs the block or colony as well as the number.</p></div><div class="houses" id="rows">' + householdCards() + "</div>";
+    return body + (S.sel ? '<div class="panel" id="detail"><h4>History of ' + esc(nameOf(person(S.sel))) + " " + listTag(person(S.sel)) + "</h4>" + history(person(S.sel)) + "</div>" : "");
   }
 
   /* ---------- 2. compare ---------- */
   function group(p) { return !p.base ? "added" : !p.draft ? "gone" : p.correction ? "corrected" : changes(p).length ? "changed" : "same"; }
-  var GROUPS = [["all", "All records"], ["same", "On both, unchanged"], ["corrected", "Corrected before SIR"], ["changed", "Differs, no correction listed"], ["gone", "On 2025 roll, not on draft"], ["added", "New on the draft"]];
+  var GROUPS = [["gone", "On 2025 roll, not on draft"], ["newid", "Back under a new voter ID?"], ["added", "New on the draft"], ["changed", "Differs, no correction listed"], ["corrected", "Corrected before SIR"], ["same", "On both, unchanged"], ["all", "All records"]];
+  function inGroup(p, g) { return g === "all" || (g === "newid" ? !!(p.maybeSameAs || newEntryFor(p.id)) : group(p) === g); }
+  function trailCard(p) {
+    return '<article class="vcard" id="t-' + p.id + '"><div class="top"><div><div class="name">' + esc(nameOf(p)) + '</div><div class="meta">' + (p.draft || p.base).age + " yrs · " + p.sex + " · " + esc(p.rel) + '</div><div class="mono">' + p.epic + '</div><div class="meta"><b>House ' + p.house + "</b></div></div>" + badges(p) + "</div>" +
+      epicBox(p) + trail(p) + whyBox(p) + visitNote(p) +
+      '<div class="acts"><button type="button" class="btn small" data-act="verify" data-id="' + p.id + '">Verify</button>' + historyButton(p) + "</div>" + (S.open === "h:" + p.id ? history(p) : "") + "</article>";
+  }
   function viewCompare() {
     var chips = '<div class="chips" role="group" aria-label="Show">' + GROUPS.map(function (g) {
-      var n = D.people.filter(function (p) { return g[0] === "all" || group(p) === g[0]; }).length;
+      var n = D.people.filter(function (p) { return inGroup(p, g[0]) && !(g[0] === "newid" && p.maybeSameAs); }).length;
       return '<button type="button" data-act="cmp" data-v="' + g[0] + '" aria-pressed="' + (S.cmp === g[0]) + '"><b>' + n + "</b>" + g[1] + "</button>";
     }).join("") + "</div>";
-    var rows = D.people.filter(function (p) { return S.cmp === "all" || group(p) === S.cmp; }).map(function (p) {
-      var cell = function (e) { return e ? esc(e.name) + ", " + e.age + '<div class="meta">serial ' + e.serial + "</div>" : '<span class="meta">not listed</span>'; };
-      var what;
-      if (group(p) === "gone") what = listTag(p) + (p.removal ? '<div class="meta">' + esc(p.removal.list) + "</div>" : "");
-      else if (group(p) === "corrected") what = '<span class="tag ok">Correction listed</span><div class="meta">' + esc(p.correction.list + ". " + p.correction.text) + "</div>";
-      else if (group(p) === "changed") what = changes(p).map(function (c) { return "<div>" + c[0] + ": " + esc(c[1]) + " → <b>" + esc(c[2]) + "</b></div>"; }).join("");
-      else if (group(p) === "added") what = '<span class="tag navy">Addition</span>' + (p.maybeSameAs ? '<div class="meta">Same name and relative as a removed record. Check at step 4.</div>' : "");
-      else what = '<span class="tag ok">No change</span>' + (p.notice ? ' <span class="tag warn">Notice: ' + esc(p.notice) + "</span>" : "");
-      return "<tr><td>" + cell(p.base) + "</td><td>" + cell(p.draft) + '</td><td class="mono">' + p.epic + "</td><td>" + what + "</td></tr>";
-    }).join("");
-    return chips + '<div class="panel scroll"><table><thead><tr><th>2025 roll</th><th>2026 draft</th><th>Voter ID</th><th>What differs</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
+    // deleted entry first, then the entry it may have become
+    var order = function (p) { return newEntryFor(p.id) ? 0 : p.maybeSameAs ? 1 : 2; };
+    var cards = D.people.filter(function (p) { return inGroup(p, S.cmp); }).sort(function (a, b) { return order(a) - order(b); }).map(trailCard);
+    return chips + '<div class="vcards">' + cards.join(S.cmp === "newid" ? '<div class="then" aria-hidden="true">↓</div>' : "") + "</div>";
   }
 
   /* ---------- 3. households ---------- */
   function personBlock(p) {
-    var v = latest(p.id), n = visitsOf(p.id).length;
-    return '<div class="person"><div class="top"><div><div class="name">' + esc(nameOf(p)) + '</div><div class="meta">' + (p.draft || p.base).age + " " + p.sex + " · " + esc(p.rel) + " · " + p.epic + "</div></div>" + listTag(p) + "</div>" +
-      (v ? '<div class="latest"><b>' + esc(v.by) + ", " + esc(v.at) + ":</b> " + esc(answerText(p, v.answers)[0]) + (v.remarks ? " · " + esc(v.remarks) : "") + "</div>" : "") +
+    var v = latest(p.id);
+    return '<div class="person" id="h-' + p.id + '"><div class="top"><div><div class="name">' + esc(nameOf(p)) + '</div><div class="meta">' + (p.draft || p.base).age + " " + p.sex + " · " + esc(p.rel) + " · " + p.epic + "</div></div>" + badges(p) + "</div>" +
+      epicBox(p) + trail(p) + placeTag(p) + visitNote(p) +
       (S.open === "v:" + p.id ? verifyForm(p) :
-        '<div class="acts"><button type="button" class="btn small" data-act="open" data-v="v:' + p.id + '">' + (v ? "Save a new answer" : "Verify") + "</button>" +
-        '<button type="button" class="btn alt small" data-act="open" data-v="h:' + p.id + '" aria-expanded="' + (S.open === "h:" + p.id) + '">History' + (n ? " (" + n + (n === 1 ? " visit)" : " visits)") : "") + "</button></div>") +
+        '<div class="acts"><button type="button" class="btn small" data-act="open" data-v="v:' + p.id + '">' + (v ? "Save a new answer" : "Verify") + "</button>" + historyButton(p) + "</div>") +
       (S.open === "h:" + p.id ? history(p) : "") + "</div>";
   }
   function addForm(h) {
@@ -181,13 +303,12 @@
       (S.err ? '<p class="err" role="alert">' + esc(S.err) + "</p>" : "") + '<div><button class="btn small" type="submit">Save addition</button> <button class="btn alt small" type="button" data-act="cancel">Cancel</button></div></form>';
   }
   function viewHouses() {
-    var houses = [];
-    D.people.forEach(function (p) { if (houses.indexOf(p.house) < 0) houses.push(p.house); });
-    houses.sort(function (a, b) { return (b === "D-2") - (a === "D-2") || a.localeCompare(b); });
+    var houses = houseList().sort(function (a, b) { return (b === S.house) - (a === S.house); });
     return '<div class="houses">' + houses.map(function (h) {
-      var ms = D.people.filter(function (p) { return p.house === h; });
+      var ms = members(h), away = ms.filter(function (p) { return p.part !== mainPart(h); });
       var adds = S.additions.filter(function (a) { return a.house === h; });
-      return '<article class="house"><header><h4>House ' + h + "</h4><span>Part " + ms[0].part + " · " + ms.length + " records</span></header>" +
+      return '<article class="house">' + houseHead(h) +
+        (away.length ? '<p class="practice">A volunteer working only from the part ' + mainPart(h) + " list would not reach " + esc(joinAnd(away.map(function (p) { return nameOf(p) + " (part " + p.part + ")"; }))) + ".</p>" : "") +
         (D.houseNotes[h] && !adds.length ? '<p class="practice">' + esc(D.houseNotes[h]) + "</p>" : "") + ms.map(personBlock).join("") +
         adds.map(function (a) { return '<div class="person"><div class="top"><div><div class="name">' + esc(a.name) + '</div><div class="meta">' + esc(a.age) + " · " + esc(a.reason) + " · added " + esc(a.at) + '</div></div><span class="tag bad">Missing from the roll</span></div></div>'; }).join("") +
         "<footer>" + (S.open === "a:" + h ? addForm(h) : '<button type="button" class="btn alt small" data-act="open" data-v="a:' + h + '">Add a missing voter</button>') + "</footer></article>";
@@ -204,7 +325,7 @@
     var other = D.people.filter(function (x) { return x.maybeSameAs === p.id; })[0];
     if (!other) return "";
     var btn = function (v, l) { return '<button type="button" class="btn small ' + (S.same === v ? "" : "alt") + '" aria-pressed="' + (S.same === v) + '" data-act="same" data-v="' + v + '">' + l + "</button>"; };
-    return '<div class="latest">The draft has ' + esc(nameOf(other)) + " (" + other.epic + ", part " + other.part + ", serial " + other.draft.serial + "), same relative and age. Is this the same person?<div class=\"chips\">" + btn("same", "Yes, same person") + btn("different", "No, a different person") + btn("unsure", "Not sure") + "</div></div>";
+    return '<div class="latest">The draft has ' + esc(nameOf(other)) + " (" + other.epic + ", part " + other.part + ", serial " + other.draft.serial + "), similar name, same relative and house, a year older. Is this the same person?<div class=\"chips\">" + btn("same", "Yes, same person") + btn("different", "No, a different person") + btn("unsure", "Not sure") + "</div></div>";
   }
   function viewCases() {
     var all = caseList(), counts = {};
@@ -227,10 +348,10 @@
   /* ---------- 5. hearing ---------- */
   function viewHearing() {
     var inPart = D.people.filter(function (p) { return String(p.part) === S.booth; });
-    var cases = caseList().filter(function (x) { return x.add ? inPart.some(function (p) { return p.house === x.add.house; }) : String(x.p.part) === S.booth; });
-    var count = function (c) { return cases.filter(function (x) { return x.c === c; }).length; };
+    var cases = caseList().filter(function (x) { return String(x.add ? mainPart(x.add.house) : x.p.part) === S.booth; });
+    var tally = function (c) { return cases.filter(function (x) { return x.c === c; }).length; };
     var stats = [[inPart.filter(function (p) { return p.draft; }).length, "names on the draft"], [inPart.filter(function (p) { return kind(p) === "removed"; }).length, "not carried to the draft"],
-      [inPart.filter(function (p) { return visitsOf(p.id).length; }).length, "records visited"], [count("wrong"), "removals reported wrong"], [count("missing"), "missing voters recorded"], [count("unable") + count("other") + count("unvisited"), "still open"]];
+      [inPart.filter(function (p) { return visitsOf(p.id).length; }).length, "records visited"], [tally("wrong"), "removals reported wrong"], [tally("missing"), "missing voters recorded"], [tally("unable") + tally("other") + tally("unvisited"), "still open"]];
     var eligible = inPart.filter(function (p) { return !p.maybeSameAs && (kind(p) === "removed" || kind(p) === "notice"); });
     var rows = eligible.map(function (p) {
       var tk = S.tokens[p.id];
@@ -260,13 +381,13 @@
     var cards = D.people.filter(function (p) { return !p.maybeSameAs && (ACTION[classify(p)] || S.tokens[p.id]); }).map(function (p) {
       var f = S.follow[p.id] || {};
       var box = function (k, l) { return '<label><input type="checkbox" name="' + k + '"' + (f[k] ? " checked" : "") + ">" + l + "</label>"; };
-      return '<form class="card" data-form="follow" data-id="' + p.id + '"><div class="head"><b>' + esc(nameOf(p)) + "</b>" + classTag(classify(p)) + (S.tokens[p.id] ? '<span class="tag navy">PH-0' + S.tokens[p.id].no + "</span>" : "") + "</div>" +
+      return '<form class="card" data-form="follow" data-id="' + p.id + '"><div class="head"><b>' + esc(nameOf(p)) + "</b>" + classTag(classify(p)) + (S.tokens[p.id] ? '<span class="tag navy">PH-0' + S.tokens[p.id].no + "</span>" : "") + finalTag(p) + "</div>" +
         '<div class="checks">' + box("blo", "BLO contacted") + box("filled", "Form 6 or 8 filled") + box("submitted", "Form submitted") + box("ack", "Acknowledgement received") + "</div>" +
         '<label class="f">Note<input type="text" name="note" value="' + esc(f.note || "") + '"></label>' +
         '<div><button class="btn small" type="submit">Save follow-up</button> ' + (S.saved === p.id ? '<span class="tag ok" role="status">Saved</span>' : "") + "</div></form>";
     }).join("");
     return '<div class="cards">' + (cards || '<p class="empty">No case needs follow-up.</p>') + "</div>" +
-      '<div class="proposed"><h4>Proposed development, not built: response and resolution</h4><p>A case would carry what the authorities did, so that a hearing can ask about open cases by date.</p><ol><li>Where and when the case was submitted, with its reference number</li><li>The official response and its date</li><li>The decision, and any appeal</li><li>Whether the name appears on the final roll</li></ol></div>';
+      '<div class="proposed"><h4>Proposed development, not built: response and resolution</h4><p>A case would carry what the authorities did, so that a hearing can ask about open cases by date.</p><ol><li>Where and when the case was submitted, with its reference number</li><li>The official response and its date</li><li>The decision, and any appeal</li><li>The final roll result linked back to the case, so open cases stay open</li></ol></div>';
   }
 
   /* ---------- render and events ---------- */
@@ -296,7 +417,12 @@
     if (!b) return;
     var act = b.getAttribute("data-act"), v = b.getAttribute("data-v"), id = b.getAttribute("data-id");
     S.err = "";
+    if (act === "visit") { S.house = v; go(2); return; }
+    var show = function (sel) { var el = $(sel); if (el) el.scrollIntoView({ block: "start" }); };
+    if (act === "verify") { S.house = person(id).house; go(2); S.open = "v:" + id; render(); show("#h-" + id); return; }
+    if (act === "jump") { if (S.step !== 1) go(1); S.cmp = "newid"; render(); show("#t-" + id); return; }
     if (act === "sel") S.sel = id;
+    else if (act === "arr") { S.arr = v; S.part = "all"; S.q = ""; }
     else if (act === "cmp") S.cmp = v;
     else if (act === "cls") S.cls = v;
     else if (act === "open") S.open = S.open === v ? null : v;

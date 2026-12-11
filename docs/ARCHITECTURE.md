@@ -15,7 +15,7 @@ flowchart TD
 
 - **Ingestion.** One register per area, built from that area's published files. Verification scripts compare loaded data with the sources.
 - **Comparison.** Mainly by voter ID; name, relative and age suggest matches where an ID changed. Done before loading, not inside the app.
-- **Households.** House numbers are normalised and grouped.
+- **Households.** House numbers are normalised and grouped. In Trilokpuri a household can span two parts; in several other areas the grouping key includes the part, so members listed in another part appear on a separate card.
 - **Access.** Cloudflare Access in front of the whole site; area restrictions enforced on the server.
 - **Offline.** Three Delhi areas keep a copy and queue saves. Newer areas need a connection.
 - **Independent deployment.** A separate generic starter app (MIT, no voter data, invite-code login) exists. It is not yet public and its cloud setup has not been tried on a fresh account.

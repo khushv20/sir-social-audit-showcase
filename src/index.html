@@ -62,7 +62,7 @@
       <article><h3>Information is fragmented</h3><p>One person’s story is spread over a base roll, monthly change lists, a draft roll, a list of removals, a list of notices and a list of objections.</p></article>
       <article><h3>Machine readability is uneven</h3><p>Some lists can be copied as text. Others are page images in several scripts and need optical character recognition, which makes mistakes that must be checked.</p></article>
       <article><h3>Change is hard to trace</h3><p>Each list shows its own moment. Part and serial numbers move between versions. In one Delhi constituency, 279 booths became 345.</p></article>
-      <article><h3>Records and homes do not line up</h3><p>Rolls are sorted by part and serial number. People live in houses. A volunteer cannot knock on “part 12, serial 102”.</p></article>
+      <article><h3>Records and homes do not line up</h3><p>Rolls are sorted by part and serial number. People live in houses. Members of one house can be hundreds of serials apart, or in different parts. A volunteer who works down one list can miss them, and then no one comes to verify them.</p></article>
     </div>
 
     <h2>Why public digital infrastructure helps</h2>
@@ -70,7 +70,7 @@
     <p class="wide">Voter Roll Audit is therefore more than a search box or a data-entry form. It is shared infrastructure that lets many people examine the same records and show their evidence.</p>
     <ol class="layers">
       <li><b>Join the records</b> Match each person across roll versions and lists.</li>
-      <li><b>Organise by household</b> Turn serial numbers into doors that can be visited.</li>
+      <li><b>Organise by household</b> Bring a house’s members together, whatever their part or serial number, and turn them into one door to visit.</li>
       <li><b>Keep the evidence</b> Save each field observation with who made it and when.</li>
       <li><b>Scrutinise together</b> Bring a booth’s findings to a public hearing.</li>
     </ol>
@@ -283,7 +283,7 @@
     <div class="grid three">
       <article><h3>Taking in data</h3><p>Each area has its own register, built from the files published for it. Formats, scripts (including Devanagari and Kannada) and part numbering differ. Verification scripts compare what was loaded with the source files.</p></article>
       <article><h3>Comparing versions</h3><p>People are matched mainly by voter ID. Where an ID may have changed, name, relative and age suggest a match for a person to confirm. This runs before loading, not inside the app.</p></article>
-      <article><h3>Organising by household</h3><p>House numbers are normalised so that people printed far apart in a roll appear on one card.</p></article>
+      <article><h3>Organising by household</h3><p>House numbers are normalised so that people printed far apart in a roll appear on one card. In Trilokpuri a card can span two parts; in several other areas it still covers one part only.</p></article>
       <article><h3>Storing and reading</h3><p>Field entries are kept in D1 with the account and time. Earlier answers are kept in a history table. Volunteers restricted to one area are restricted on the server.</p></article>
       <article><h3>Working in the field</h3><p>Three Delhi areas keep a copy on the phone and queue saves until a signal returns. Newer areas need a connection.</p></article>
       <article><h3>Deployment by other groups</h3><p>A separate generic starter app (MIT licence, no voter data, invite-code login) lets a group run its own copy and keep its own data. It is not yet public, and its cloud setup has not been tried on a fresh account.</p></article>
@@ -323,7 +323,10 @@
     <div class="scroll"><table class="status">
       <thead><tr><th>Capability</th><th>State</th><th>Detail</th></tr></thead>
       <tbody>
+        <tr><td>Roll-by-roll trail for each voter</td><td><span class="tag live">Built</span></td><td>Karnataka, Pune, Uttar Pradesh, GP Thana and Trilokpuri. The lists shown differ by area.</td></tr>
+        <tr><td>Flag for a deleted voter back under a new voter ID</td><td><span class="tag part">Partly</span></td><td>Uttar Pradesh and GP Thana. A volunteer confirms the match in Uttar Pradesh. A match is a lead, not proof.</td></tr>
         <tr><td>Household search and door-to-door verification</td><td><span class="tag live">Built</span></td><td>Used in several areas. Entries carry the account and time.</td></tr>
+        <tr><td>One household across different parts</td><td><span class="tag part">Partly</span></td><td>In Trilokpuri, and in house search in the first Delhi area. Elsewhere a household card stops at the part.</td></tr>
         <tr><td>History of a voter across lists and field visits</td><td><span class="tag live">Built</span></td><td>Full dated timeline in the Trilokpuri area. Other areas show a shorter trail or the latest answer.</td></tr>
         <tr><td>Adding a voter who is missing</td><td><span class="tag live">Built</span></td><td>In most areas, with a recorded reason.</td></tr>
         <tr><td>Progress counts that open the records behind them</td><td><span class="tag live">Built</span></td><td></td></tr>

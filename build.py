@@ -24,13 +24,14 @@ def policy(scripts):
 
 
 def main():
-    data, demo = "\n" + read("data.js"), "\n" + read("demo.js")
+    data, demo, history = ["\n" + read(f) for f in ("data.js", "demo.js", "history.js")]
     page = read("index.html")
     for mark, value in (
-        ("<!--CSP-->", '<meta http-equiv="Content-Security-Policy" content="%s">' % policy([sha(data), sha(demo)])),
+        ("<!--CSP-->", '<meta http-equiv="Content-Security-Policy" content="%s">' % policy([sha(data), sha(demo), sha(history)])),
         ("<!--CSS-->", "<style>\n" + read("styles.css") + "</style>"),
         ("<!--DATA-->", "<script>" + data + "</script>"),
         ("<!--JS-->", "<script>" + demo + "</script>"),
+        ("<!--HISTORY-->", "<script>" + history + "</script>"),
     ):
         assert page.count(mark) == 1, mark
         page = page.replace(mark, value)
@@ -41,7 +42,7 @@ def main():
     meta = '<meta http-equiv="Content-Security-Policy" content="%s">' % policy(scripts)
     assert walk.count('<meta charset="utf-8">') == 1
     (SITE / "walkthrough.html").write_text(walk.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + meta), encoding="utf-8")
-    scripts += [sha(data), sha(demo)]
+    scripts += [sha(data), sha(demo), sha(history)]
     (SITE / "_headers").write_text(
         "/*\n  Content-Security-Policy: %s; frame-ancestors 'none'\n  X-Content-Type-Options: nosniff\n"
         "  Referrer-Policy: no-referrer\n" % policy(scripts), encoding="utf-8")

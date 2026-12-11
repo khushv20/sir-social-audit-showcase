@@ -16,6 +16,7 @@
     <a class="brand" href="#top">Voter Roll Audit</a>
     <nav aria-label="Sections">
       <a href="#overview">Overview</a>
+      <a href="#history">History</a>
       <a href="#demo">Demo</a>
       <a href="#audit">Field audit</a>
       <a href="#architecture">Architecture</a>
@@ -45,14 +46,13 @@
     <h2>The problem</h2>
     <div class="cols">
       <p>An electoral roll decides who can vote. It is public in principle and hard to examine in practice. When a revision removes or changes a name, the person may not know, and anyone trying to check has to work through long documents one part and serial number at a time.</p>
-      <p>In India, the Special Intensive Revision (SIR) of 2025 and 2026 rebuilt rolls at very large scale. Families, neighbours and civil society groups needed a way to see what had happened to each name, check it at the door, and put what they found in front of others.</p>
+      <p>In India, the Special Intensive Revision (SIR) of 2025 and 2026 rebuilt rolls at very large scale and <a href="#history">moved the burden of staying on them to voters</a>. Families, neighbours and civil society groups needed a way to see what had happened to each name, check it at the door, and put what they found in front of others.</p>
     </div>
 
     <h2>The institutional context</h2>
     <p class="wide">Collective scrutiny of rolls is not a new idea. The Election Commission of India has directed that rolls be read out in public, and this project builds on that ground.</p>
     <ol class="timeline">
-      <li><span class="when">2003</span><div><b>A proposal from citizens, July 2003.</b> A consultation in Jaipur with the Chief Election Commissioner, co-organised by the National Campaign for People’s Right to Information, proposed reading the rolls out in public. The Commission’s order followed on 6 August. In Rajasthan, over 7 lakh (700,000) entries were then corrected, <a href="https://indiatogether.org/pollrolls-government" target="_blank" rel="noopener">as Nikhil Dey reported in India Together</a>.</div></li>
-      <li><span class="when">2003</span><div><b>Order No. 23/2003-PLN-II, 6 August 2003.</b> The Commission directed that the entire roll be read out in public at Gram Sabha and Ward Sabha meetings and, in towns, to residents’ welfare associations, slum committees and NGOs. Claims were to be acted on and proceedings minuted. The order covered Madhya Pradesh, Rajasthan, Chhattisgarh and Delhi, with a copy to Mizoram, ahead of that year’s polls.</div></li>
+      <li><span class="when">2003</span><div><b>Order No. 23/2003-PLN-II, 6 August 2003.</b> After a proposal made at a citizens’ consultation in Jaipur, the Commission directed public reading of rolls in Madhya Pradesh, Rajasthan, Chhattisgarh and Delhi. <a href="#history">Read the history</a>.</div></li>
       <li><span class="when">2023</span><div><b>Manual on Electoral Rolls, March 2023, paragraphs 11.2.4(vi) and 24.1.2.</b> Booth Level Officers are to read out the draft roll in Gram Sabha or Ward Committee meetings.</div></li>
       <li><span class="when">2026</span><div><b>During SIR.</b> The Chief Electoral Officers of Jharkhand, Karnataka and Telangana issued instructions for such meetings.</div></li>
     </ol>
@@ -76,6 +76,141 @@
       <li><b>Scrutinise together</b> Bring a booth’s findings to a public hearing.</li>
     </ol>
     <p class="caution">The app does not decide whether a name was lawfully or correctly removed. It shows what the published lists say and what a person observed. Determinations rest with the electoral authorities.</p>
+  </div>
+</section>
+
+<section id="history" class="history-sec">
+  <div class="wrap">
+    <h2>A movement with a history</h2>
+    <p class="lead">India revised its voter rolls intensively in 2002–03. It did so again in 2025–26, as the Special Intensive Revision (SIR). The names are close. The process is not: <b>people already registered now have to establish again that they belong on the roll.</b></p>
+
+    <ol class="shifts" aria-label="What changed under SIR">
+      <li><h3>You re-enrol yourself</h3><p>In 2002–03, enumerators went house to house to record who was eligible. Under SIR, each voter has to fill in and return an enumeration form.</p></li>
+      <li><h3>You trace yourself to 2002</h3><p>Each existing voter must show a link to the earlier revision: the constituency, part and serial number of their own entry, or a guardian’s.</p></li>
+      <li><h3>No form, no place</h3><p>Without a returned form the name is deleted from the draft roll: no notice, no verification. A returned form can still draw a software-generated notice for a “logical discrepancy”.</p></li>
+    </ol>
+    <p class="wide">These changes are why the call to verify rolls collectively and in public has grown. It has a precedent.</p>
+
+    <nav class="eras" aria-label="Periods">
+      <a href="#h2003"><b>2002–03</b><span>Intensive Revision: public verification directed</span></a>
+      <a href="#h2025"><b>2025–26</b><span>SIR: the record recovered, the demand renewed</span></a>
+      <a href="#hnext" class="proposed-era"><b>Next</b><span>Proposed: durable infrastructure</span></a>
+    </nav>
+
+    <div class="legend"><span class="k off">Official direction or correspondence</span><span class="k civ">Civil society initiative or demand</span><span class="k ev">Documented event</span><span class="k prop">The project’s interpretation or proposal</span></div>
+    <div class="chips hfilter" role="group" aria-label="Show milestones" hidden>
+      <button type="button" data-k="all" aria-pressed="true">All milestones</button>
+      <button type="button" data-k="off" aria-pressed="false">Official</button>
+      <button type="button" data-k="civ" aria-pressed="false">Civil society</button>
+      <button type="button" data-k="ev" aria-pressed="false">Events</button>
+      <button type="button" class="openall" aria-pressed="false">Open all details</button>
+    </div>
+
+    <h3 class="era-h" id="h2003"><span>2003</span> Institutional recognition and public verification</h3>
+    <ol class="miles">
+      <li class="m civ" data-kind="civ">
+        <details>
+          <summary><span class="date">17 July 2003</span><span class="kind">Civil society initiative</span><span class="mt">A Jaipur consultation proposes public verification</span><span class="ms">Citizens, senior officials and the Chief Election Commissioner discuss reading the rolls out in public.</span></summary>
+          <div class="more"><p>The consultation on citizens’ participation in the electoral process was organised by the National Campaign for People’s Right to Information and the state’s institute of public administration. Chief Election Commissioner J. M. Lyngdoh, the State Election Commissioner, Rajasthan’s Chief Secretary and Chief Electoral Officer, five of the six recognised parties and nearly 150 participants from over 50 NGOs, media and people’s organisations took part.</p><p>The proposal covered every ward sabha, gram sabha, municipal ward and booth: public display, door-to-door verification, reading names aloud, and recording claims and objections in open meetings. Some officials said there was too little time, and the meeting ended without deciding when.</p><p class="src">Source: timeline Annexures 01, 03, 08 and 10</p></div>
+        </details>
+      </li>
+      <li class="m off" data-kind="off">
+        <details>
+          <summary><span class="date">6 August 2003</span><span class="kind">Official direction</span><span class="mt">The Election Commission directs public verification</span><span class="ms">Order No. 23/2003-PLN-II goes to Madhya Pradesh, Rajasthan, Chhattisgarh and Delhi.</span></summary>
+          <div class="more"><ul><li>The entire roll of an area to be read out in meetings, with the public present.</li><li>Gaon and Ward Sabhas in villages; slum and neighbourhood committees, NGOs and residents’ welfare associations in towns.</li><li>Feedback to be used to enrol eligible voters, delete ineligible entries and correct errors, with forms for claims and objections.</li><li>Copies of the roll to remain open to view after the meetings.</li><li>Proceedings to be minuted and sent to the Electoral Registration Officer.</li><li>To be completed before 15 September 2003.</li></ul><p>A copy went to Mizoram. The order records complaints about defects in the rolls after the preceding intensive revision.</p><p class="src">Source: ECI order of 6 August 2003 (timeline Annexure 02)</p></div>
+        </details>
+      </li>
+      <li class="m ev" data-kind="ev">
+        <details>
+          <summary><span class="date">25 August to 15 September 2003</span><span class="kind">Documented event</span><span class="mt">Rajasthan holds public readings</span><span class="ms">Ward sabha meetings are organised to read and correct the rolls.</span></summary>
+          <div class="more"><p>Meetings were scheduled between 25 August and 1 September, with officials assigned to attend and press releases announcing them. Copies of the rolls and correction forms were made available to every Patwari and Panchayat Secretary. Applications were to be processed after 1 September, for a revised list by 15 September.</p><p class="src">Source: timeline Annexures 03 and 10</p></div>
+        </details>
+      </li>
+      <li class="m ev" data-kind="ev">
+        <details>
+          <summary><span class="date">1 November 2003</span><span class="kind">Documented event, as reported</span><span class="mt">Over seven lakh entries reported corrected</span><span class="ms">About 3.9 lakh additions and 3.07 lakh deletions in Rajasthan (one lakh is 100,000).</span></summary>
+          <div class="more"><p>The figures were reported by Nikhil Dey. The revision was completed before the Assembly election of December 2003.</p><p><a href="https://indiatogether.org/pollrolls-government" target="_blank" rel="noopener">Read “Seven lakh voter entries corrected” in India Together</a></p><p class="src">Source: timeline Annexures 03 and 10</p></div>
+        </details>
+      </li>
+    </ol>
+
+    <h3 class="era-h" id="h2025"><span>2025–26</span> A new kind of revision, and an old safeguard sought again</h3>
+    <ol class="miles">
+      <li class="m civ" data-kind="civ">
+        <details>
+          <summary><span class="date">24 September 2025</span><span class="kind">Civil society initiative</span><span class="mt">A request for the 2003 records</span><span class="ms">As SIR begins, an MKSS team asks the Chief Electoral Officer of Rajasthan for the old orders and records.</span></summary>
+          <div class="more"><p>A four-member team of the Mazdoor Kisan Shakti Sangathan sought the 2003 orders and the records of the public verification that followed. The request was not accepted, which led to a formal application under the Right to Information (RTI) Act.</p><p class="src">Source: timeline Part B</p></div>
+        </details>
+      </li>
+      <li class="m civ" data-kind="civ">
+        <details>
+          <summary><span class="date">17 November 2025</span><span class="kind">Civil society initiative</span><span class="mt">An RTI application is filed</span><span class="ms">Nikhil Dey asks for the decisions, orders, implementation records and results of 2003.</span></summary>
+          <div class="more"><p>Application No. 326014955312671, to the Election Department of Rajasthan.</p><p class="src">Source: timeline Annexure 04</p></div>
+        </details>
+      </li>
+      <li class="m off" data-kind="off">
+        <details>
+          <summary><span class="date">December 2025 to March 2026</span><span class="kind">Official correspondence</span><span class="mt">The records are reported as not held</span><span class="ms">The department says it does not hold the information, and the first appeal is dismissed.</span></summary>
+          <div class="more"><p><b>3 December 2025:</b> the information officer replied that the information was not held in the department.</p><p><b>3 February 2026:</b> the first appeal was dismissed. The decision said the law and the Commission’s instructions contain no direction for a social audit of roll revision, so no related record was available.</p><p><b>March 2026:</b> a second appeal went to the Rajasthan State Information Commission on 5 March. The department told the Commission on 19 March that no such record was currently held.</p><p class="src">Source: timeline Annexures 05 to 08 and 10</p></div>
+        </details>
+      </li>
+      <li class="m off" data-kind="off">
+        <details>
+          <summary><span class="date">29 April 2026</span><span class="kind">Official decision</span><span class="mt">The Information Commission directs inspection</span><span class="ms">The department is told to let the applicant inspect the 2003 records and to supply certified copies.</span></summary>
+          <div class="more"><p>The applicant clarified that “social audit” meant public display and reading aloud of the roll and inviting objections. The Commission directed inspection of records on the revision from July to December 2003. It observed that every step in preparing the voter list should be visible to citizens.</p><p class="src">Source: Commission order (timeline Annexure 10)</p></div>
+        </details>
+      </li>
+      <li class="m ev" data-kind="ev">
+        <details>
+          <summary><span class="date">14 to 21 May 2026</span><span class="kind">Documented event</span><span class="mt">Some of the 2003 records are found and supplied</span><span class="ms">Files are inspected; certified copies of three of the seven marked files are given.</span></summary>
+          <div class="more"><p>The supplied files concern directions on reading rolls in ward sabhas and on corrections; the special intensive revision of the roll; and the purification of rolls and voter ID numbers.</p><p>The other four were not supplied: the department said three did not relate to SIR 2003 and one was not a formal departmental record.</p><p class="src">Source: timeline Annexures 13 and 15</p></div>
+        </details>
+      </li>
+      <li class="m civ" data-kind="civ">
+        <details>
+          <summary><span class="date">22 June 2026</span><span class="kind">Civil society demand</span><span class="mt">A request to read the 2025 SIR rolls in public</span><span class="ms">Suchna Evam Rozgar Adhikar Abhiyan and PUCL ask for Gram Sabha readings in Rajasthan.</span></summary>
+          <div class="more"><p>Their joint letter proposed a reading at Delwara Panchayat, Beawar district, on 15 July 2026, and asked for officials and Booth Level Officers to attend. It cited the Manual on Electoral Rolls and a 2024 order under which rolls had been read in Gram Sabhas.</p><p class="src">Source: timeline Annexure 19</p></div>
+        </details>
+      </li>
+      <li class="m off" data-kind="off">
+        <details>
+          <summary><span class="date">30 June 2026</span><span class="kind">Official correspondence</span><span class="mt">The Chief Electoral Officer replies</span><span class="ms">Draft rolls are read during summary revision; there is no direction for reading final rolls after SIR.</span></summary>
+          <div class="more"><p>The reply said the Manual on Electoral Rolls (March 2023) directs Booth Level Officers to read out the <b>draft</b> roll in Gram Sabhas and ward committees during a Special Summary Revision. The Commission had issued no direction for reading the <b>final</b> published roll there. Final rolls were on the department’s website.</p><p>The reply did not say whether the 15 July reading would be permitted or supported. The source document records nothing further about it.</p><p class="src">Source: timeline Annexure 21</p></div>
+        </details>
+      </li>
+    </ol>
+
+    <div class="demand">
+      <p class="kind">Civil society demand, 2026</p>
+      <h3>Make public audit a step no roll can skip</h3>
+      <p>Groups in Delhi, Karnataka, Telangana and Rajasthan have held booth-level public scrutiny during SIR, and a national campaign is building. It asks for booth-level public audits to be mandatory and documented before rolls are finalised, at least three months ahead of every election:</p>
+      <ol>
+        <li><b>Publish</b> draft rolls and every change, machine-readable, with an audit trail.</li>
+        <li><b>Verify</b> house by house.</li>
+        <li><b>Read out</b> the roll and the changes at a booth-level hearing.</li>
+        <li><b>Record</b> claims and reasons, and hear those affected.</li>
+        <li><b>Act</b> within a set time, and publish what was done.</li>
+      </ol>
+      <p>The aim reaches beyond SIR: safeguards that hold whatever method of revision is used.</p>
+    </div>
+
+    <div class="nextphase" id="hnext">
+      <p class="kind">The project’s proposed direction, not a historical event</p>
+      <h3>The next phase: building durable public infrastructure</h3>
+      <p>Public verification has depended on people organising for a particular moment, in a particular place. We propose moving from such occasional, local exercises to reusable digital infrastructure: method, tools and evidence kept in a form that another group can pick up in another district, state or revision cycle. A first working version has been in field use since August 2026 (<a href="#evidence">see the evidence</a>).</p>
+    </div>
+
+    <h3 class="sub">Why digital infrastructure is needed</h3>
+    <p class="wide">This is the project’s reading of the history. Technology does not create democratic accountability. People, institutions and law do. Digital infrastructure can help preserve, extend and strengthen an established tradition of public participation.</p>
+    <div class="needs">
+      <article><h4>Continuity</h4><p>Public scrutiny should not depend on rediscovering old orders each time a revision comes.</p><dl><dt>From the history</dt><dd>Retrieving the 2003 records took an RTI application and two appeals.</dd><dt>In the app today</dt><dd>The field method is written down in a handbook in English and Hindi.</dd><dt class="p">Proposed</dt><dd>Keep orders, methods and findings together, so the next revision starts from them.</dd></dl></article>
+      <article><h4>Accessibility</h4><p>Information should be usable by citizens and community groups, not only published.</p><dl><dt>From the history</dt><dd>In 2003 rolls were read aloud so that people could follow them.</dd><dt>In the app today</dt><dd>Household cards, and search by house, name or voter ID.</dd><dt class="p">Proposed</dt><dd>More areas and languages, usable without specialist help.</dd></dl></article>
+      <article><h4>Traceability</h4><p>Versions of a roll, and changes to one person’s record, should be open to examination.</p><dl><dt>From the history</dt><dd>The 2003 report gives totals of entries added and deleted.</dd><dt>In the app today</dt><dd>A dated history for each voter in one area of the app.</dd><dt class="p">Proposed</dt><dd>Compare successive versions inside the platform, for any area.</dd></dl></article>
+      <article><h4>Collective capacity</h4><p>Organisations should not each have to build their own technology.</p><dl><dt>From the history</dt><dd>The 2003 proposal came out of many organisations meeting together.</dd><dt>In the app today</dt><dd>A separate generic starter app, not yet public.</dd><dt class="p">Proposed</dt><dd>Groups running their own copies with shared tools and methods.</dd></dl></article>
+      <article><h4>Institutional accountability</h4><p>Observations and findings should connect to claims, grievances and responses.</p><dl><dt>From the history</dt><dd>The 2003 order required proceedings to be minuted and sent to the registration officer.</dd><dt>In the app today</dt><dd>Records forms filled or submitted and acknowledgements.</dd><dt class="p">Proposed</dt><dd>Follow each case to an official response and resolution.</dd></dl></article>
+    </div>
+
+    <p class="small sourcenote"><b>Source:</b> “Timeline – RTI Application No. 326014955312671 on the Social Audit of Electoral Rolls, Special Revision of Electoral Rolls (Intensive Nature), 2003, Rajasthan”. Dated 8 October 2026; the latest event it records is 30 June 2026, and later developments are not included. It follows the experience in Rajasthan. The 2025–26 experience may differ elsewhere.</p>
   </div>
 </section>
 
@@ -242,5 +377,6 @@
 
 <!--DATA-->
 <!--JS-->
+<!--HISTORY-->
 </body>
 </html>

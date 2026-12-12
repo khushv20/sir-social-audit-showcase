@@ -18,7 +18,7 @@ def sha(text):
 
 def policy(scripts):
     # connect-src and form-action 'none': the pages cannot send anything anywhere
-    return ("default-src 'none'; script-src " + " ".join(scripts) + "; style-src 'unsafe-inline'; img-src data:; "
+    return ("default-src 'none'; script-src " + " ".join(scripts) + "; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; "
             "connect-src 'none'; form-action 'none'; base-uri 'none'")
 
 

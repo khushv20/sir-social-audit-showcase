@@ -321,3 +321,10 @@ h2.pb-h { font-size: clamp(28px, 4.4vw, 40px); max-width: 22ch; margin: 8px 0 0;
   .pb-arrow { transform: rotate(90deg); justify-self: center; }
 }
 @media (prefers-reduced-motion: reduce) { .pb-page::after { display: none; } }
+
+/* ---------- the working app on screen (recorded video, no script) ---------- */
+.vid-grid { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 36px; align-items: start; }
+.vid { margin: 0; }
+.vid video { display: block; width: 100%; height: auto; aspect-ratio: 195 / 422; background: var(--ink); border: 1px solid var(--rule); border-radius: 18px; }
+.vid-steps { margin-top: 18px; }
+@media (max-width: 860px) { .vid-grid { grid-template-columns: minmax(0, 1fr); } .vid { max-width: 300px; margin-inline: auto; } }

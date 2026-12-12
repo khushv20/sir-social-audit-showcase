@@ -1,4 +1,4 @@
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'sha256-aBVu83uzP/qW4RVgjSa5cqDcS1L7ob7ZxzZL1kmYokI=' 'sha256-grVRgQu16UbcZ8eSxPQ49v1ydOrg33MtYT1KtE2CmEE=' 'sha256-ChM9YM+DSfUKTJdRxQhtRQJBcWHBGN/pJSryzOwoQL0='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-aBVu83uzP/qW4RVgjSa5cqDcS1L7ob7ZxzZL1kmYokI=' 'sha256-grVRgQu16UbcZ8eSxPQ49v1ydOrg33MtYT1KtE2CmEE=' 'sha256-ChM9YM+DSfUKTJdRxQhtRQJBcWHBGN/pJSryzOwoQL0='; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer

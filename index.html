@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aBVu83uzP/qW4RVgjSa5cqDcS1L7ob7ZxzZL1kmYokI=' 'sha256-grVRgQu16UbcZ8eSxPQ49v1ydOrg33MtYT1KtE2CmEE=' 'sha256-ChM9YM+DSfUKTJdRxQhtRQJBcWHBGN/pJSryzOwoQL0='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aBVu83uzP/qW4RVgjSa5cqDcS1L7ob7ZxzZL1kmYokI=' 'sha256-grVRgQu16UbcZ8eSxPQ49v1ydOrg33MtYT1KtE2CmEE=' 'sha256-ChM9YM+DSfUKTJdRxQhtRQJBcWHBGN/pJSryzOwoQL0='; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Voter Roll Audit: Democratic Infrastructure for Electoral Accountability</title>
 <meta name="description" content="Civic infrastructure for collective public scrutiny of electoral rolls: an overview, a working demonstration on synthetic data, and the field method.">
@@ -331,6 +331,13 @@ h2.pb-h { font-size: clamp(28px, 4.4vw, 40px); max-width: 22ch; margin: 8px 0 0;
   .pb-arrow { transform: rotate(90deg); justify-self: center; }
 }
 @media (prefers-reduced-motion: reduce) { .pb-page::after { display: none; } }
+
+/* ---------- the working app on screen (recorded video, no script) ---------- */
+.vid-grid { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 36px; align-items: start; }
+.vid { margin: 0; }
+.vid video { display: block; width: 100%; height: auto; aspect-ratio: 195 / 422; background: var(--ink); border: 1px solid var(--rule); border-radius: 18px; }
+.vid-steps { margin-top: 18px; }
+@media (max-width: 860px) { .vid-grid { grid-template-columns: minmax(0, 1fr); } .vid { max-width: 300px; margin-inline: auto; } }
 </style>
 </head>
 <body>
@@ -644,6 +651,34 @@ h2.pb-h { font-size: clamp(28px, 4.4vw, 40px); max-width: 22ch; margin: 8px 0 0;
     </div>
 
     <p class="small sourcenote"><b>Source for the history up to June 2026:</b> “Timeline – RTI Application No. 326014955312671 on the Social Audit of Electoral Rolls, Special Revision of Electoral Rolls (Intensive Nature), 2003, Rajasthan”. Dated 8 October 2026; the latest event it records is 30 June 2026. It follows the experience in Rajasthan. The 2025–26 experience may differ elsewhere. The entry from August 2026 comes from the project’s own records.</p>
+  </div>
+</section>
+
+<section id="video" class="videosec">
+  <div class="wrap">
+    <h2>The working app, on screen</h2>
+    <div class="vid-grid">
+      <figure class="vid">
+        <video controls playsinline preload="none" poster="media/walkthrough-poster.jpg" width="390" height="844" aria-describedby="vid-note">
+          <source src="media/walkthrough.mp4" type="video/mp4">
+          Your browser cannot play this video. The same steps are listed beside it.
+        </video>
+      </figure>
+      <div>
+        <p class="wide">A two-minute screen recording of the application we built, used the way a volunteer uses it on a phone: find a house, read each voter&rsquo;s trail through the lists, verify at the door, check a possible new voter ID, add a missing voter and watch the count.</p>
+        <p class="synthetic" id="vid-note" role="note"><b>Invented data.</b> The recording runs the production application&rsquo;s code on a separate copy filled with made-up people and voter IDs (they start with XYZ). It is not connected to the live system and no real voter appears. The area name on the tab is the app&rsquo;s own label.</p>
+        <ol class="timeline vid-steps">
+          <li><span class="when">0:05</span><div><b>Sign in.</b> The app asks your name once; every save carries it.</div></li>
+          <li><span class="when">0:17</span><div><b>Find a house.</b> Search by house number, voter ID or name. One card per house.</div></li>
+          <li><span class="when">0:29</span><div><b>Follow each trail.</b> The lists a voter was on, with part and serial number.</div></li>
+          <li><span class="when">0:42</span><div><b>Verify at the door.</b> Is the status on record correct? Follow-up questions open when it is not.</div></li>
+          <li><span class="when">1:19</span><div><b>A deleted voter back under a new voter ID.</b> The app flags the likely match; the field team answers whether it is the same person.</div></li>
+          <li><span class="when">1:36</span><div><b>Add a missing voter.</b></div></li>
+          <li><span class="when">1:57</span><div><b>Watch the cases add up.</b> Progress for the whole team.</div></li>
+        </ol>
+        <p class="small">There is no sound. The captions are part of the video.</p>
+      </div>
+    </div>
   </div>
 </section>
 

@@ -42,12 +42,114 @@
 
 <section id="overview">
   <div class="wrap">
-    <h2>The problem</h2>
-    <p class="wide">Electoral rolls are not static records. They must be regularly revised and updated to reflect changes in the electorate. New citizens become eligible to vote when they turn 18. Voters die, change their ordinary residence, or become eligible for enrolment in a different constituency. Electoral authorities must therefore add new electors, remove entries where legally required, correct errors and update registrations when people move. This is a necessary and ongoing part of maintaining accurate electoral rolls.</p>
-    <p class="wide">In India, this work takes place through different forms of revision, including Intensive Revision, Summary Revision, partly Intensive and partly Summary Revision, and Special Summary Revision, alongside continuous updation. These processes vary in their methods, scope and intensity. Some involve house-to-house enumeration, while others primarily update existing rolls through published draft lists, claims and objections. Each can result in additions, deletions, corrections and changes in the constituency or polling area in which a person is registered.</p>
-    <p class="wide">The challenge is that these changes are not always easy for voters or the public to trace. A person may not know that their name has been deleted, altered or shifted to another polling area. Even someone trying to verify what happened must often navigate lengthy electoral rolls, separate lists and successive revisions, searching through individual polling parts and serial numbers. Reconstructing what changed, identifying potentially affected households and checking those changes on the ground can become a demanding exercise.</p>
-    <p class="wide">The <a href="#history">Special Intensive Revisions</a> undertaken across India in 2025 and 2026 brought this challenge into sharp focus. Large-scale changes to electoral rolls made it especially important for families, neighbours and civil society organisations to have the means to trace individual entries, verify them at the household level and bring potential discrepancies into public view.</p>
-    <p class="wide">Voter Roll Audit was built to help make that scrutiny possible.</p>
+    <p class="eyebrow">The problem</p>
+    <h2 class="pb-h">Electoral rolls change. Can citizens keep track?</h2>
+
+    <ol class="pb">
+      <li>
+        <div class="pb-text">
+          <p>Electoral rolls must be regularly updated. Every year, new citizens turn 18 and become eligible to vote. People die, move residence or change constituencies. Electoral authorities must add, delete and correct entries to keep the rolls accurate.</p>
+        </div>
+        <figure class="pb-fig" role="img" aria-label="Three reasons a roll changes: a citizen turns 18 and is added; a person dies and is removed; a person moves and their registration is updated.">
+          <ul class="pb-why" aria-hidden="true">
+            <li>
+              <svg viewBox="0 0 44 40" width="44" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="14" r="6"/><path d="M6 35c0-7 5-12 11-12s11 5 11 12"/><circle cx="34" cy="9" r="8" fill="currentColor" stroke="none"/><text x="34" y="12.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff" stroke="none" font-family="Montserrat, sans-serif">18</text></svg>
+              <b>Turns 18</b><span>and becomes eligible to vote</span>
+              <span class="pb-chip add"><span>+</span> Added</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 44 40" width="44" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="14" r="6"/><path d="M6 35c0-7 5-12 11-12s11 5 11 12"/><circle cx="34" cy="9" r="8" fill="currentColor" stroke="none"/><path d="M30 9h8" stroke="#fff"/></svg>
+              <b>Dies</b><span>and no longer belongs on the roll</span>
+              <span class="pb-chip del"><span>&minus;</span> Removed</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 44 40" width="44" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20 15 11l10 9v13H5z"/><path d="M13 33v-8h4v8"/><path d="M27 27h13m-4-4 4 4-4 4"/></svg>
+              <b>Moves</b><span>and needs their registration updated</span>
+              <span class="pb-chip mv"><span>&rarr;</span> Updated</span>
+            </li>
+          </ul>
+        </figure>
+      </li>
+
+      <li>
+        <div class="pb-text">
+          <p>In India, this happens through different processes, including Summary Revision, Intensive Revision and Special Intensive Revision, alongside continuous updation. These processes vary in scope and intensity, but all can change who appears on the electoral rolls and where they are registered.</p>
+        </div>
+        <figure class="pb-fig" role="img" aria-label="Four kinds of revision shown as separate lanes with different patterns: Summary Revision, Intensive Revision, Special Intensive Revision and continuous updation. They happen at different times and reach different numbers of entries. All of them can change who is on the electoral roll and where they are registered.">
+          <div class="pb-lanes" aria-hidden="true">
+            <div class="pb-lane"><b>Summary Revision</b><div class="pb-track"><i style="--x:9%;--w:6%"></i><i style="--x:44%;--w:6%"></i><i style="--x:79%;--w:6%"></i></div></div>
+            <div class="pb-lane"><b>Intensive Revision</b><div class="pb-track"><i style="--x:20%;--w:17%"></i><i style="--x:58%;--w:17%"></i></div></div>
+            <div class="pb-lane"><b>Special Intensive Revision</b><div class="pb-track"><i style="--x:68%;--w:30%"></i></div></div>
+            <div class="pb-lane"><b>Continuous updation</b><div class="pb-track cont"></div></div>
+            <div class="pb-flow">&darr;</div>
+            <div class="pb-roll">The electoral roll: who is on it, and where they are registered</div>
+          </div>
+          <figcaption>Illustration only, not to scale. When each process happens, how far it reaches and how it is carried out all differ.</figcaption>
+        </figure>
+      </li>
+
+      <li>
+        <div class="pb-text">
+          <p>The problem is not that electoral rolls change. It is that these changes can be difficult to trace and verify. A voter may not know their name has been deleted or shifted. Families and civil society groups trying to check must navigate lengthy documents, often searching one polling part and serial number at a time.</p>
+        </div>
+        <figure class="pb-fig" role="img" aria-label="Three changes sit on three different pages of long lists: a name added at Part 12, serial 214; a name deleted at Part 12, serial 102; a voter shifted from Part 12, serial 140, to Part 31, serial 77. Finding each one means reading line by line.">
+          <div class="pb-pages" aria-hidden="true">
+            <div class="pb-page">
+              <h4>Part 12 &middot; later list</h4>
+              <div class="pb-row"><span class="n">211</span><span class="bar"></span></div>
+              <div class="pb-row x"><span class="n">212</span><span class="bar"></span></div>
+              <div class="pb-row"><span class="n">213</span><span class="bar"></span></div>
+              <div class="pb-row hit add"><span class="n">214</span><span class="bar"></span><span class="pb-chip add"><span>+</span> Added</span></div>
+              <div class="pb-row"><span class="n">215</span><span class="bar"></span></div>
+              <div class="pb-row x"><span class="n">216</span><span class="bar"></span></div>
+              <div class="pb-gap">&#8942;</div>
+            </div>
+            <div class="pb-page">
+              <h4>Part 12 &middot; earlier roll</h4>
+              <div class="pb-row"><span class="n">100</span><span class="bar"></span></div>
+              <div class="pb-row x"><span class="n">101</span><span class="bar"></span></div>
+              <div class="pb-row hit del"><span class="n">102</span><span class="bar"></span><span class="pb-chip del"><span>&minus;</span> Deleted</span></div>
+              <div class="pb-row"><span class="n">103</span><span class="bar"></span></div>
+              <div class="pb-row x"><span class="n">104</span><span class="bar"></span></div>
+              <div class="pb-row"><span class="n">105</span><span class="bar"></span></div>
+              <div class="pb-gap">&#8942;</div>
+            </div>
+            <div class="pb-page">
+              <h4>Part 12 &middot; earlier roll</h4>
+              <div class="pb-row"><span class="n">138</span><span class="bar"></span></div>
+              <div class="pb-row x"><span class="n">139</span><span class="bar"></span></div>
+              <div class="pb-row hit mv"><span class="n">140</span><span class="bar"></span><span class="pb-chip mv"><span>&rarr;</span> Part 31, no. 77</span></div>
+              <div class="pb-row"><span class="n">141</span><span class="bar"></span></div>
+              <div class="pb-row x"><span class="n">142</span><span class="bar"></span></div>
+              <div class="pb-row"><span class="n">143</span><span class="bar"></span></div>
+              <div class="pb-gap">&#8942;</div>
+            </div>
+          </div>
+          <figcaption>Three changes, on three different pages, in different lists and parts. Illustration only: no real voters are shown.</figcaption>
+        </figure>
+      </li>
+
+      <li>
+        <div class="pb-text">
+          <p>The large-scale Special Intensive Revisions of 2025 and 2026 brought this challenge into sharp focus. Citizens and civil society organisations needed a practical way to trace changes, verify entries on the ground and bring potential discrepancies into public view.</p>
+          <p class="pb-close"><b>Voter Roll Audit was built to make that scrutiny possible.</b></p>
+        </div>
+        <figure class="pb-fig" role="img" aria-label="Records from separate lists are brought together into one household card that shows each member's trail from list to list, so the household can be checked at the door.">
+          <div class="pb-merge" aria-hidden="true">
+            <div class="pb-scatter"><span>Earlier roll</span><span>Draft list</span><span>Final list</span></div>
+            <div class="pb-arrow">&rarr;</div>
+            <div class="pb-house">
+              <div class="pb-house-hd"><b>House 14</b><span>3 voters</span></div>
+              <div class="pb-voter"><span class="bar"></span><span class="cell on">Roll</span><span class="cell on">Draft</span><span class="cell on">Final</span></div>
+              <div class="pb-voter"><span class="bar"></span><span class="cell on">Roll</span><span class="cell off">Draft</span><span class="cell off">Final</span></div>
+              <div class="pb-voter"><span class="bar"></span><span class="cell off">Roll</span><span class="cell on">Draft</span><span class="cell on">Final</span></div>
+            </div>
+          </div>
+          <ul class="pb-does" aria-hidden="true"><li>Bring records together</li><li>Trace each change</li><li>Check at the household</li></ul>
+          <figcaption>Illustration only. Voter Roll Audit does not decide who is eligible to vote. It helps people check what the records show.</figcaption>
+        </figure>
+      </li>
+    </ol>
 
     <h2>The institutional context</h2>
     <p class="wide">Collective scrutiny of rolls is not a new idea. The Election Commission of India has directed that rolls be read out in public, and this project builds on that ground.</p>
